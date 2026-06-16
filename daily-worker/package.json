@@ -1,0 +1,19 @@
+{
+  "name": "spacex-launch-alerts-daily-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily autonomous email worker for SpaceX Launch Alerts (runs on Cloudflare Cron)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.64.0"
+  }
+}

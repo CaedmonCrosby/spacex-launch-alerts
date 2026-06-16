@@ -1,0 +1,29 @@
+# daily-worker/wrangler.toml
+# This is the separate Cloudflare Worker that runs the daily email job.
+#
+# Deploy with:
+#   cd daily-worker
+#   wrangler deploy
+#
+# After first deploy, add the cron trigger in the Cloudflare dashboard
+# or by adding the following (Wrangler v3+ supports cron in toml):
+
+name = "spacex-launch-alerts-daily"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Cron trigger — runs at 00:30 UTC every day.
+# Format: minute hour day month weekday
+[triggers]
+crons = ["30 0 * * *"]
+
+# Required environment variables (set via `wrangler secret put` or dashboard):
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+#   RESEND_API_KEY
+#   FROM_EMAIL   (must be a verified sender in your Resend account, e.g. alerts@yourdomain.com)
+# Optional:
+#   BASE_URL     (your Cloudflare Pages URL, e.g. https://spacex-launch-alerts.pages.dev)
+
+[vars]
+# BASE_URL = "https://spacex-launch-alerts.pages.dev"   # Uncomment and set after deploying Pages
