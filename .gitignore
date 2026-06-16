@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+dist/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+*.env
+wrangler.toml.bak
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cloudflare local dev
+.wrangler/
+.dev.vars
+
+# Build artifacts
+public/.DS_Store

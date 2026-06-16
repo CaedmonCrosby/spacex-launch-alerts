@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceX Launch Alerts • Personalized SpaceX launch notifications</title>
+  <meta name="description" content="Get personalized, non-spammy email alerts for SpaceX launches. Choose your frequency and which missions matter to you.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    
+    :root {
+      --bg: #0a0f1c;
+      --card: #111827;
+      --accent: #f97316;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .space-bg {
+      background: radial-gradient(circle at 50% 20%, #1e2937 0%, #0a0f1c 50%);
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 1.5s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .nav-link {
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: #f97316;
+    }
+
+    .section-header {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .launch-card {
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+                  border-color 0.2s ease;
+    }
+    .launch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .form-input {
+      background-color: #111827;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+
+    .segmented {
+      display: flex;
+      background: #111827;
+      border-radius: 9999px;
+      padding: 3px;
+      border: 1px solid #334155;
+    }
+    .segmented button {
+      flex: 1;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      color: #94a3b8;
+    }
+    .segmented button.active {
+      background: #1e2937;
+      color: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .preference-checkbox {
+      accent-color: #f97316;
+    }
+
+    .metric {
+      font-feature-settings: "tnum";
+    }
+
+    .toast {
+      animation: slideUp 0.3s ease forwards;
+    }
+
+    .subtle-grid {
+      background-image: 
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0f1c] text-slate-200">
+  <!-- NAVBAR -->
+  <nav class="border-b border-slate-800 bg-[#0a0f1c]/95 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-x-3">
+          <div class="flex items-center gap-x-2.5">
+            <!-- Inline logo -->
+            <div class="w-9 h-9">
+              <svg viewBox="0 0 36 36" class="w-full h-full">
+                <circle cx="18" cy="18" r="17" fill="#0a0f1c" stroke="#334155" stroke-width="1.5"/>
+                <path d="M13 9 L18 4 L23 9 L23 14 L18 27 L13 14 Z" fill="#f97316"/>
+                <circle cx="18" cy="13" r="2" fill="#0a0f1c"/>
+                <path d="M13 20 L11 26 L13 23 Z" fill="#64748b"/>
+                <path d="M23 20 L25 26 L23 23 Z" fill="#64748b"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-display text-xl font-semibold tracking-tight">SpaceX Launch Alerts</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-x-8 text-sm">
+          <a href="#how-it-works" class="nav-link text-slate-400 hover:text-slate-200 font-medium">How it works</a>
+          <a href="/launches" class="nav-link text-slate-400 hover:text-slate-200 font-medium">View Launches</a>
+          <a href="#subscribe" 
+             class="px-5 py-2 rounded-full bg-white text-[#0a0f1c] font-semibold text-sm hover:bg-amber-50 transition-colors">
+            Subscribe
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-20">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium tracking-widest mb-6">
+            <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></div>
+            LIVE FROM THE LAUNCH LIBRARY
+          </div>
+          
+          <h1 class="section-header font-display leading-none tracking-tighter mb-6">
+            Personalized alerts for every<br>SpaceX launch — <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400">without the noise.</span>
+          </h1>
+          
+          <p class="max-w-lg text-xl text-slate-400 mb-9">
+            Choose exactly what you care about — Starship, Starlink, crewed flights, or everything. 
+            Get emails only when it matters to you.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#subscribe" 
+               class="inline-flex items-center justify-center px-8 py-3.5 rounded-2xl bg-[#f97316] hover:bg-orange-600 active:bg-orange-700 text-white font-semibold text-base transition-all shadow-lg shadow-orange-950/50">
+              Subscribe for free
+            </a>
+            <a href="/launches" 
+               class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl border border-slate-700 hover:bg-slate-900 font-semibold text-base transition-colors">
+              Browse upcoming launches →
+            </a>
+          </div>
+          
+          <div class="flex items-center gap-x-6 mt-8 text-sm text-slate-500">
+            <div class="flex items-center -space-x-1">
+              <div class="w-6 h-6 bg-slate-700 border border-slate-600 rounded-full"></div>
+              <div class="w-6 h-6 bg-slate-700 border border-slate-600 rounded-full"></div>
+              <div class="w-6 h-6 bg-slate-700 border border-slate-600 rounded-full"></div>
+            </div>
+            <div>Trusted by thousands of space enthusiasts</div>
+          </div>
+        </div>
+
+        <!-- Right: Hero SVG Illustration -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-[420px]">
+            <!-- Space background illustration -->
+            <svg viewBox="0 0 520 420" class="w-full drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+              <!-- Deep space gradient bg -->
+              <defs>
+                <linearGradient id="spaceGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e2937"/>
+                  <stop offset="100%" stop-color="#0a0f1c"/>
+                </linearGradient>
+                <radialGradient id="earthGrad" cx="50%" cy="40%" r="70%" fx="45%" fy="35%">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="40%" stop-color="#1e2937"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </radialGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Background -->
+              <rect width="520" height="420" fill="url(#spaceGrad)"/>
+              
+              <!-- Stars -->
+              <g fill="#e0f0fe" opacity="0.85">
+                <circle cx="40" cy="55" r="1.5"/>
+                <circle cx="95" cy="32" r="1"/>
+                <circle cx="140" cy="88" r="1.8"/>
+                <circle cx="210" cy="40" r="1.2"/>
+                <circle cx="290" cy="65" r="1.4"/>
+                <circle cx="360" cy="28" r="1"/>
+                <circle cx="430" cy="92" r="1.6"/>
+                <circle cx="480" cy="55" r="1.1"/>
+                <circle cx="75" cy="150" r="1.3"/>
+                <circle cx="155" cy="175" r="1"/>
+                <circle cx="320" cy="130" r="1.7"/>
+                <circle cx="410" cy="170" r="1.2"/>
+                <circle cx="25" cy="280" r="1"/>
+                <circle cx="115" cy="260" r="1.5"/>
+                <circle cx="260" cy="310" r="1.3"/>
+                <circle cx="470" cy="250" r="1.8"/>
+                <circle cx="350" cy="380" r="1"/>
+                <circle cx="180" cy="55" r="0.9"/>
+              </g>
+              
+              <!-- Distant planet -->
+              <circle cx="430" cy="95" r="17" fill="#475569" opacity="0.5"/>
+              <circle cx="435" cy="88" r="7" fill="#64748b" opacity="0.35"/>
+              
+              <!-- Earth curve at bottom -->
+              <ellipse cx="260" cy="520" rx="340" ry="210" fill="url(#earthGrad)"/>
+              <ellipse cx="260" cy="510" rx="310" ry="175" fill="#1e3a8a" opacity="0.25"/>
+              
+              <!-- Earth surface details -->
+              <path d="M90 340 Q140 300 200 355 Q270 305 340 340" fill="none" stroke="#475569" stroke-width="14" opacity="0.6"/>
+              <path d="M140 370 Q190 340 260 375" fill="none" stroke="#334155" stroke-width="9" opacity="0.5"/>
+              
+              <!-- Rocket in flight -->
+              <g transform="translate(215 140)">
+                <!-- Rocket body -->
+                <rect x="0" y="0" width="48" height="110" rx="6" fill="#f1f5f9"/>
+                <rect x="6" y="12" width="36" height="70" fill="#e2e8f0"/>
+                
+                <!-- Windows -->
+                <rect x="14" y="24" width="20" height="7" rx="2" fill="#0a0f1c"/>
+                <rect x="14" y="38" width="20" height="7" rx="2" fill="#0a0f1c"/>
+                <rect x="14" y="52" width="20" height="7" rx="2" fill="#0a0f1c"/>
+                
+                <!-- Nose -->
+                <path d="M0 0 L24 -34 L48 0 Z" fill="#f97316"/>
+                <path d="M12 0 L24 -22 L36 0 Z" fill="#c2410c"/>
+                
+                <!-- Fins -->
+                <path d="M0 95 L-14 130 L0 108 Z" fill="#475569"/>
+                <path d="M48 95 L62 130 L48 108 Z" fill="#475569"/>
+                
+                <!-- Thrust flame -->
+                <path d="M8 110 L24 158 L40 110" fill="#f97316" opacity="0.95"/>
+                <path d="M14 118 L24 148 L34 118" fill="#fbbf24"/>
+                
+                <!-- Subtle detail lines -->
+                <line x1="6" y1="65" x2="42" y2="65" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="6" y1="80" x2="42" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+              </g>
+              
+              <!-- Launch smoke / trail -->
+              <g opacity="0.2">
+                <ellipse cx="239" cy="285" rx="32" ry="9" fill="#64748b"/>
+                <ellipse cx="239" cy="300" rx="48" ry="13" fill="#475569"/>
+              </g>
+              
+              <!-- Orbital accent ring / trajectory hint -->
+              <ellipse cx="260" cy="195" rx="115" ry="28" fill="none" stroke="#f97316" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRUST / STATS -->
+  <div class="border-y border-slate-800 bg-slate-950/60">
+    <div class="max-w-7xl mx-auto px-6 py-5">
+      <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-3 text-sm">
+        <div class="flex items-center gap-x-2 text-slate-400">
+          <span class="font-mono text-emerald-400">●</span> 
+          <span>Real-time data from Launch Library 2</span>
+        </div>
+        <div class="hidden sm:block w-px h-3 bg-slate-700"></div>
+        <div class="text-slate-400">No spam. Unsubscribe anytime with one click.</div>
+        <div class="hidden sm:block w-px h-3 bg-slate-700"></div>
+        <div class="text-slate-400">100% free • Open source spirit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIBE FORM -->
+  <div id="subscribe" class="max-w-3xl mx-auto px-6 pt-16 pb-20">
+    <div class="text-center mb-9">
+      <div class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-[1px] bg-orange-950 text-orange-400 mb-3">GET STARTED</div>
+      <h2 class="font-display text-4xl font-semibold tracking-tight">Tell us what you want to hear about</h2>
+      <p class="mt-2.5 text-slate-400 text-lg">We'll only email you when relevant launches are coming up.</p>
+    </div>
+
+    <div class="bg-[#111827] border border-slate-700 rounded-3xl p-8 md:p-9 shadow-2xl">
+      <form id="subscribe-form" class="space-y-8">
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2">Your email address</label>
+          <input 
+            type="email" 
+            id="email" 
+            required 
+            class="form-input w-full px-5 py-3.5 rounded-2xl text-lg placeholder:text-slate-500"
+            placeholder="you@spacexfan.com">
+        </div>
+
+        <!-- Frequency -->
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-3">How often should we email you?</label>
+          
+          <div class="segmented grid grid-cols-2 md:grid-cols-4 gap-1" id="frequency-control">
+            <button type="button" data-value="daily" class="active">Daily</button>
+            <button type="button" data-value="every_3_days">Every 3 days</button>
+            <button type="button" data-value="weekly">Weekly</button>
+            <button type="button" data-value="important_only">Only important</button>
+          </div>
+          <input type="hidden" id="frequency" value="daily">
+          <p id="frequency-hint" class="text-xs text-slate-500 mt-2 ml-1">We'll email you every day if there are launches matching your preferences.</p>
+        </div>
+
+        <!-- Launch Type Preferences -->
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-3">Which launches do you care about?</label>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="starship" class="preference-checkbox w-4 h-4" checked>
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">🚀 Starship launches</div>
+                <div class="text-xs text-slate-500">Fully reusable next-gen rocket tests &amp; flights</div>
+              </div>
+            </label>
+            
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="starlink" class="preference-checkbox w-4 h-4" checked>
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">🛠️ Starlink missions</div>
+                <div class="text-xs text-slate-500">Falcon 9 rideshare deployments</div>
+              </div>
+            </label>
+            
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="crewed" class="preference-checkbox w-4 h-4">
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">👨‍🚀 Crewed missions</div>
+                <div class="text-xs text-slate-500">Crew Dragon to ISS and beyond</div>
+              </div>
+            </label>
+            
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="artemis" class="preference-checkbox w-4 h-4">
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">🌕 Artemis / SLS support</div>
+                <div class="text-xs text-slate-500">NASA Artemis program missions</div>
+              </div>
+            </label>
+            
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="major" class="preference-checkbox w-4 h-4">
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">⭐ Major high-profile launches</div>
+                <div class="text-xs text-slate-500">Flagship payloads, national security, etc.</div>
+              </div>
+            </label>
+            
+            <label class="flex items-center gap-3 bg-[#0a0f1c] border border-slate-700 hover:border-slate-500 px-4 py-3 rounded-2xl cursor-pointer group">
+              <input type="checkbox" value="all" id="all-checkbox" class="preference-checkbox w-4 h-4">
+              <div>
+                <div class="font-medium group-hover:text-orange-300 transition-colors">🌌 All SpaceX launches</div>
+                <div class="text-xs text-slate-500">Every mission — no filtering</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-2">
+          <button 
+            type="submit"
+            class="w-full flex items-center justify-center gap-x-3 bg-white hover:bg-amber-50 active:bg-amber-100 transition-colors text-[#0a0f1c] font-bold py-4 rounded-2xl text-lg tracking-[-0.2px]">
+            <span id="submit-text">Subscribe to personalized alerts</span>
+            <span id="submit-spinner" class="hidden">
+              <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+            </span>
+          </button>
+          <p class="text-center text-xs text-slate-500 mt-3">You can change preferences or unsubscribe at any time.</p>
+        </div>
+      </form>
+
+      <!-- Success / Error messages -->
+      <div id="subscribe-success" class="hidden mt-6 p-5 bg-emerald-950 border border-emerald-800 rounded-2xl text-emerald-300">
+        <div class="font-semibold">You're all set! 🎉</div>
+        <p class="text-emerald-400 mt-1 text-sm">Thank you. Check your inbox for a confirmation (and your first alert if relevant launches are near). You can update your preferences anytime by resubscribing.</p>
+      </div>
+      
+      <div id="subscribe-error" class="hidden mt-6 p-5 bg-red-950 border border-red-900 rounded-2xl text-red-300 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how-it-works" class="bg-slate-950 border-t border-slate-800 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl font-semibold tracking-tight">How SpaceX Launch Alerts works</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-[#111827] border border-slate-700 p-7 rounded-3xl">
+          <div class="text-orange-400 font-mono text-sm font-semibold mb-2">01</div>
+          <div class="font-semibold text-xl mb-2.5">Pick your cadence</div>
+          <div class="text-slate-400 text-[15px]">Daily, every 3 days, weekly, or “important launches only”. We respect your inbox.</div>
+        </div>
+        <div class="bg-[#111827] border border-slate-700 p-7 rounded-3xl">
+          <div class="text-orange-400 font-mono text-sm font-semibold mb-2">02</div>
+          <div class="font-semibold text-xl mb-2.5">Tell us what matters</div>
+          <div class="text-slate-400 text-[15px]">Starship? Starlink? Crew Dragon? All of the above? Your filters travel with every email.</div>
+        </div>
+        <div class="bg-[#111827] border border-slate-700 p-7 rounded-3xl">
+          <div class="text-orange-400 font-mono text-sm font-semibold mb-2">03</div>
+          <div class="font-semibold text-xl mb-2.5">Smart, beautiful emails</div>
+          <div class="text-slate-400 text-[15px]">We only email when there are actual upcoming launches in your window. Includes one-click unsubscribe and clean formatting.</div>
+        </div>
+      </div>
+      
+      <div class="mt-8 text-center">
+        <a href="/launches" class="inline-flex items-center gap-x-2 text-sm text-orange-400 hover:text-orange-300 font-medium">
+          Or just explore all upcoming SpaceX launches publicly →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center md:flex md:items-center md:justify-between text-xs text-slate-500">
+      <div>SpaceX Launch Alerts is an independent project. Not affiliated with SpaceX or The Space Devs.</div>
+      <div class="mt-3 md:mt-0 flex justify-center gap-x-5">
+        <a href="/launches" class="hover:text-slate-400">Public dashboard</a>
+        <a href="#subscribe" class="hover:text-slate-400">Subscribe</a>
+        <a href="/unsubscribe" class="hover:text-slate-400">Unsubscribe</a>
+        <span class="hidden md:inline">•</span>
+        <span>Built with Cloudflare + Supabase + Resend</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind script
+    function initTailwind() {
+      document.querySelectorAll('script[src*="tailwind"]').forEach(s => {});
+    }
+
+    // Frequency segmented control
+    function initFrequencyControl() {
+      const control = document.getElementById('frequency-control');
+      const hidden = document.getElementById('frequency');
+      const hint = document.getElementById('frequency-hint');
+      
+      const hints = {
+        'daily': 'We will check every day and email you if any matching launches are scheduled in the next 7 days.',
+        'every_3_days': 'We email you every 3 days (at most) when there are upcoming launches matching your preferences.',
+        'weekly': 'A single consolidated email once per week if there are launches in the coming period.',
+        'important_only': 'We only send when a major mission (Starship, crewed, Artemis, etc.) is within the next 10 days.'
+      };
+
+      control.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          control.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          hidden.value = btn.dataset.value;
+          hint.textContent = hints[btn.dataset.value] || '';
+        });
+      });
+      
+      // Set initial
+      hint.textContent = hints['daily'];
+    }
+
+    // Handle "All" checkbox — when checked, we can optionally auto-select others or leave as-is.
+    function initAllCheckbox() {
+      const allCb = document.getElementById('all-checkbox');
+      const otherCbs = document.querySelectorAll('.preference-checkbox:not(#all-checkbox)');
+      
+      allCb.addEventListener('change', () => {
+        if (allCb.checked) {
+          // We still let user uncheck specific ones if they want, but "all" dominates in backend.
+        }
+      });
+      
+      // If any other selected, uncheck all
+      otherCbs.forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            // leave all alone, user can combine or not
+          }
+        });
+      });
+    }
+
+    // Form submission
+    async function initSubscribeForm() {
+      const form = document.getElementById('subscribe-form');
+      const successBox = document.getElementById('subscribe-success');
+      const errorBox = document.getElementById('subscribe-error');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const submitText = document.getElementById('submit-text');
+      const submitSpinner = document.getElementById('submit-spinner');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        successBox.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        
+        submitText.textContent = 'Subscribing...';
+        submitSpinner.classList.remove('hidden');
+        submitBtn.disabled = true;
+
+        // Collect data
+        const email = document.getElementById('email').value.trim();
+        const frequency = document.getElementById('frequency').value;
+        
+        const launchTypes = [];
+        document.querySelectorAll('.preference-checkbox').forEach(cb => {
+          if (cb.checked) launchTypes.push(cb.value);
+        });
+
+        // If none selected, default to all
+        if (launchTypes.length === 0) {
+          launchTypes.push('all');
+        }
+
+        try {
+          const res = await fetch('/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, frequency, launch_types: launchTypes })
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            throw new Error(data.error || 'Something went wrong. Please try again.');
+          }
+
+          // Success
+          form.reset();
+          document.querySelectorAll('.preference-checkbox').forEach((cb, i) => {
+            if (i === 0 || i === 1) cb.checked = true; // reset sensible defaults
+            else cb.checked = false;
+          });
+          // Reset frequency
+          document.querySelectorAll('#frequency-control button').forEach(b => b.classList.remove('active'));
+          document.querySelector('#frequency-control button[data-value="daily"]').classList.add('active');
+          document.getElementById('frequency').value = 'daily';
+
+          successBox.classList.remove('hidden');
+          window.scrollTo({ top: successBox.offsetTop - 100, behavior: 'smooth' });
+        } catch (err) {
+          errorBox.textContent = err.message || 'Failed to subscribe. Please check your connection or try again later.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          submitText.textContent = 'Subscribe to personalized alerts';
+          submitSpinner.classList.add('hidden');
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // Keyboard accessibility for segmented buttons
+    function initKeyboard() {
+      const seg = document.getElementById('frequency-control');
+      if (!seg) return;
+      
+      seg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const buttons = Array.from(seg.querySelectorAll('button'));
+          const current = buttons.findIndex(b => b.classList.contains('active'));
+          let next = current;
+          
+          if (e.key === 'ArrowRight') next = (current + 1) % buttons.length;
+          else next = (current - 1 + buttons.length) % buttons.length;
+          
+          buttons[current].classList.remove('active');
+          buttons[next].classList.add('active');
+          document.getElementById('frequency').value = buttons[next].dataset.value;
+          e.preventDefault();
+        }
+      });
+    }
+
+    // Boot
+    function boot() {
+      initTailwind();
+      initFrequencyControl();
+      initAllCheckbox();
+      initSubscribeForm();
+      initKeyboard();
+      
+      // Allow deep linking to subscribe
+      if (window.location.hash === '#subscribe') {
+        setTimeout(() => {
+          document.getElementById('subscribe').scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
