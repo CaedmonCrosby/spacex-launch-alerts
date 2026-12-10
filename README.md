@@ -1,6 +1,6 @@
 # SpaceX Launch Alerts
 
-**Personalized, non-spammy email alerts for every SpaceX launch — plus a beautiful public dashboard.**
+**Personalized, non-spammy email alerts for every SpaceX launch — plus a beautiful public dashboard.** (not in production yet)
 
 A complete production-ready website using:
 
