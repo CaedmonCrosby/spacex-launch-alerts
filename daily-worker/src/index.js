@@ -283,7 +283,7 @@ async function fetchUpcomingLaunches() {
   return spacex;
 }
 
-export function shouldSendToSubscriber(subscriber, matchingLaunches, now = new Date()) {
+function shouldSendToSubscriber(subscriber, matchingLaunches, now = new Date()) {
   const freq = subscriber.frequency || 'daily';
   const lastNotified = subscriber.last_notified_at;
 
