@@ -2,7 +2,7 @@
 
 **Personalized, non-spammy email alerts for every SpaceX launch — plus a beautiful public dashboard.**
 
-- ***Note:** The website is being built and has not been published yet. The release date is slated for January 12*
+- ***Note:** The website is being built and has not been published yet. The release date is slated for January 10*
 
 A complete website using:
 
