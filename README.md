@@ -1,14 +1,14 @@
 # SpaceX Launch Alerts
 
-**Personalized, non-spammy email alerts for every SpaceX launch — plus a beautiful public dashboard.** (not in production yet)
+**Personalized, non-spammy email alerts for every SpaceX launch — plus a beautiful public dashboard.**
 
-A complete production-ready website using:
+A complete website using:
 
 - **Hosting & Functions**: Cloudflare Pages (static site + Pages Functions)
 - **Database**: Supabase
 - **Email**: Resend
 - **Daily automation**: Separate Cloudflare Worker with native Cron Trigger (`30 0 * * *`)
-
+- **Note:** *The website is being built and has not been published yet. The release date is slated for January 12 to 15*
 ---
 
 ## Features
