@@ -92,13 +92,13 @@ function headlineCopy(data: AlertEmailData): HeadlineCopy {
             subject: `Launch alert: ${first.name} lifts off ${formatDate(first.net)}`,
             heading: 'This launch lifts off before your next digest',
             intro:
-              'It was added or moved earlier after your last email, so we are sending it now. Times are in UTC.',
+              'It was added, moved earlier or had its day confirmed after your last email, so we are sending it now. Times are in UTC.',
           }
         : {
             subject: `Launch alert: ${count} SpaceX launches before your next digest`,
             heading: 'These launches lift off before your next digest',
             intro:
-              'They were added or moved earlier after your last email, so we are sending them now. Times are in UTC.',
+              'They were added, moved earlier or had their day confirmed after your last email, so we are sending them now. Times are in UTC.',
           };
   }
 }

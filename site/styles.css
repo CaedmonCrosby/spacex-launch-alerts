@@ -304,6 +304,13 @@
     display: none;
   }
 
+  /* For errors shown on blur: the line stays reserved, so the submit button cannot move between mousedown and click. */
+  .field-error-reserved,
+  .field-error-reserved:empty {
+    display: block;
+    min-height: calc(var(--text-ui) * var(--text-ui--line-height));
+  }
+
   /*
    * Choice rows: native radio and checkbox inputs, so arrow keys, space and
    * screen readers work as usual. The input is drawn as a 16px square.

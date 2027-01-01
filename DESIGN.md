@@ -17,7 +17,7 @@ This file is the reference for every visual decision on the site, the alert emai
 | A value in the email (inline styles only) | `import tokens from '../../design/tokens.json'` and read `tokens.color.fg`, `tokens.text.body.desktop` and so on. Email clients ignore CSS variables and web fonts, so the email reads the JSON. |
 | A new component | Compose the existing components in `site/styles.css`. Add a token only when no existing one fits, and add its row and source to this file in the same change. |
 
-`npm run build` runs `scripts/build-site.js`. It writes `site/theme.css` from `design/tokens.json`, compiles `site/styles.css` with the Tailwind CLI into `public/assets/site.css`, bundles `site/*.ts` with esbuild into `public/assets/*.js`, and copies the Geist fonts and their licence into `public/assets/fonts/`. The built files are committed because the Pages project serves `public/` as is. `test/build-output.test.ts` fails when they are out of date.
+`npm run build` runs `scripts/build-site.js`. It writes `site/theme.css` from `design/tokens.json`, compiles `site/styles.css` with the Tailwind CLI into `public/assets/site.css`, bundles `site/*.ts` with esbuild into `public/assets/*.js`, and copies the Geist fonts and their licence into `public/assets/fonts/`. `site/theme.css` is generated and ignored by git. The built files in `public/assets/` are committed because the Pages project serves `public/` as is, and `test/design-tokens.test.ts` fails when they differ from a fresh build.
 
 ## Reference research
 
@@ -323,19 +323,29 @@ All live in `site/styles.css` under `@layer components`.
 | Class | What it is |
 | --- | --- |
 | `page` | Width-limited container: `container` max width, `gutter` padding. |
-| `site-header` | 64px bar with a `line` bottom rule. Wordmark left, links right. The current page link has `aria-current="page"`. |
+| `skip-link` | "Skip to content", hidden until it has keyboard focus. |
+| `site-header`, `wordmark`, `nav` | 64px sticky bar with a `line` bottom rule. The wordmark is the name after an 8px `signal` square. The current page link has `aria-current="page"`. |
 | `rule` | Section start: a 1px `line` rule with the 8px `signal` tick at its left end. |
-| `btn`, `btn-primary`, `btn-secondary` | 48px tall, square. Primary is `fg` on `ground`, hover `fg-hover`. Secondary is a 1px `control` border, hover `raised`. Disabled lowers opacity to 0.5. |
-| `field`, `field-input`, `field-error` | Label, 48px input with a `control` border, and an error line in `danger` that the input references with `aria-describedby`. |
-| `options` | A `fieldset` of radio inputs drawn as square segments joined by 1px rules. The checked segment is inverted (`fg` background). Arrow keys move between options because the inputs are native radios. |
-| `checks` | A `fieldset` of checkbox rows separated by `line` rules, with a 16px square box drawn in `control` and filled `fg` when checked. |
-| `notice`, `notice-success`, `notice-danger` | Message block with a 2px left bar in the state colour, on the state ground. Used for form results and data errors. |
-| `cadence` | The home page chart: one row per cadence, 15 day columns, a mark per possible email. Marks are `aria-hidden`; each row states its rule in text. |
-| `spec` | Two-column list of a label and a description, rows split by `line`, used for "How it works". |
-| `manifest`, `manifest-row` | The launch list: one row per launch, columns for liftoff, countdown, mission, pad and status on desktop, stacked on phone. |
+| `label` | Mono, uppercase, `small`, `fg-subtle`. For data captions such as "Next launch", never above a heading as a pill. |
+| `link`, `kbd` | Underlined inline link with a `control` underline, `fg` on hover. `kbd` is a 1px `control` box for a shortcut key. |
+| `btn`, `btn-sm`, `btn-primary`, `btn-secondary` | 48px tall (32px for `btn-sm`), square. Primary is `ground` on `fg`, hover `fg-hover`. Secondary is a 1px `control` border, hover `raised`. Disabled lowers opacity to 0.5. |
+| `field-label`, `field-hint`, `field-input`, `field-error` | Label, hint, 48px input with a `control` border that turns `danger` with `aria-invalid="true"`, and an error line in `danger` referenced by `aria-describedby`. An empty error takes no space; add `field-error-reserved` to errors that appear on blur, so the layout below cannot move between mousedown and click. |
+| `choices`, `choice` | Rows of native radios or checkboxes split by `line` rules. The input is drawn as a 16px square; a checked row gets `surface` and a 2px `fg` left bar. The focus outline is drawn on the row. |
+| `segments`, `segment` | A native radio group drawn as joined square segments, 3 per row on phone and one row from `md`. The checked segment is inverted. Arrow keys move the choice. |
+| `notice`, `notice-success`, `notice-danger` | Message block with a 2px left bar in the state colour, on the state ground. Used for form results and launch data errors. |
+| `cadence`, `cadence-row`, `cadence-tick`, `cadence-span`, `cadence-launch` | The home page chart: one row per frequency over 15 day columns, a tick per day a digest can go out, a bar for the lookahead, and the early-alert example in `signal`. The marks are `aria-hidden`; the caption states the rules in text. |
+| `spec` | Label and description rows split by `line`, 4 and 8 columns from `md`. Used for "How the emails work". |
+| `manifest-head`, `manifest-row` | The launch list: liftoff, mission, pad and status columns from `lg`, stacked on phone. `manifest-status[data-tone]` draws an 8px square in `success` (go), `danger` (hold) or `fg-subtle` (pending). |
 | `skeleton` | Placeholder bars in `raised` that pulse while launch data loads. |
+| `enter` | Entrance animation (`enter`, 400ms `settle`), staggered by `--i`. |
 
-The email is tables with inline styles from the same tokens: `ground` page, `surface` card with a `line` border, `fg` headings, `fg-muted` body, `line` row rules, the `signal` tick above the heading, and a square `fg` button. No SVG, no flexbox, no web fonts.
+### Email
+
+`daily-worker/src/email.ts` imports `design/tokens.json` and inlines the values: a `surface` card with a 1px `line` border on a `ground` page, the wordmark, a `line-strong` rule with the 8px `signal` tick, a `heading` title (the phone size, 24px), launch rows split by `line` with the liftoff in the mono stack, the name in `fg` and details in `fg-muted`, an `IMPORTANT` label in `signal` mono (4.71:1 on `surface`), a square `fg` button and a `small` `fg-subtle` footer. Layout is tables only: no SVG, no flexbox, no CSS variables. Font stacks use single quotes so they stay valid inside `style=""`, and fall back to system faces because most mail clients do not load web fonts.
+
+### Unsubscribe page
+
+`functions/_lib/unsubscribe-page.ts` links `/assets/site.css` and uses the same header, `rule`, `text-title`, `text-lead` and buttons as the site. Pages Functions responses ignore `public/_headers`, so the page needs nothing beyond the static stylesheet. The confirm state is a plain `<form method="post">` with no script.
 
 ## Rules
 
@@ -352,6 +362,7 @@ Copy:
 - Every sentence must be true of the code at the commit that ships it. When the alert rules change, change the copy in the same PR.
 - Sentence case for headings and buttons. No em dashes. Plain words.
 - Name things the same way everywhere: "digest", "early alert", "launch types", "how often".
+- Timing and launch type copy on the home page follows the send rules in `daily-worker/src/decide.ts` and `daily-worker/src/classify.ts`. Each launch type description is one `<p>` in `public/index.html` (the crewed one has `id="type-crewed-detail"`), so a rule change is a one-line copy change.
 
 Accessibility:
 

@@ -52,6 +52,14 @@ function countdownNodes(launch: PageLaunch, className: string): Node[] {
   return [visible, make('span', 'sr-only', left.spoken)];
 }
 
+const TEXT_INPUT_TYPES = new Set(['text', 'search', 'email', 'url', 'tel', 'password', 'number']);
+
+/** Fields where "/" is a character to type, not the search shortcut. Radios and checkboxes are not. */
+function takesText(target: EventTarget | null): boolean {
+  if (target instanceof HTMLInputElement) return TEXT_INPUT_TYPES.has(target.type);
+  return target instanceof HTMLTextAreaElement || (target instanceof HTMLElement && target.isContentEditable);
+}
+
 function typesText(launch: PageLaunch): string {
   return [...launch.categories].map((category) => CATEGORY_LABELS[category]).join(', ');
 }
@@ -92,7 +100,7 @@ function setUp(): void {
   const renderNext = (): void => {
     nextSection.setAttribute('aria-busy', 'false');
     if (list === null) {
-      nextBody.replaceChildren(make('p', 'text-fg-muted', 'Shown once launch data loads.'));
+      nextBody.replaceChildren(make('p', 'text-fg-muted', 'Not available until launch data loads.'));
       return;
     }
     const launch = nextLaunch(list.launches, new Date());
@@ -144,7 +152,7 @@ function setUp(): void {
   const renderFailure = (failure: LoadFailure): void => {
     const message = failureMessage(failure);
     if (list === null) {
-      count.textContent = 'Launch data did not load';
+      count.textContent = 'No launches loaded';
       const retry = make('button', 'btn btn-secondary btn-sm', 'Try again');
       retry.type = 'button';
       retry.addEventListener('click', () => void load());
@@ -209,8 +217,7 @@ function setUp(): void {
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
-    const target = event.target;
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || (target instanceof HTMLElement && target.isContentEditable)) return;
+    if (takesText(event.target)) return;
     event.preventDefault();
     search.focus();
   });
