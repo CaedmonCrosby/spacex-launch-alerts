@@ -24,3 +24,6 @@ Thumbs.db
 
 # Build artifacts
 public/.DS_Store
+
+# Test coverage
+coverage/

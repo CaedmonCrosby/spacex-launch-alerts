@@ -1,29 +1,30 @@
-# daily-worker/wrangler.toml
-# This is the separate Cloudflare Worker that runs the daily email job.
+# The daily alert Worker. Deploy: npm run deploy:worker
 #
-# Deploy with:
-#   cd daily-worker
-#   wrangler deploy
+# Secrets (wrangler secret put <NAME> --config daily-worker/wrangler.toml):
+#   SUPABASE_SERVICE_ROLE_KEY  the service_role or sb_secret_ key
+#   RESEND_API_KEY
 #
-# After first deploy, add the cron trigger in the Cloudflare dashboard
-# or by adding the following (Wrangler v3+ supports cron in toml):
+# Variables (below, or in the dashboard):
+#   SUPABASE_URL     https://<project-ref>.supabase.co
+#   BASE_URL         the Pages site URL, used for unsubscribe and launch links
+#   FROM_EMAIL       a sender on a domain verified in Resend
+#   POSTAL_ADDRESS   the sender's postal address, printed in every email
+#                    footer; the Worker sends nothing without it
+#   MAX_SUBREQUESTS  optional; 50 by default, the Workers Free limit
 
 name = "spacex-launch-alerts-daily"
-main = "src/index.js"
-compatibility_date = "2025-06-01"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
 
-# Cron trigger — runs at 00:30 UTC every day.
-# Format: minute hour day month weekday
+# 00:30 UTC every day.
 [triggers]
 crons = ["30 0 * * *"]
 
-# Required environment variables (set via `wrangler secret put` or dashboard):
-#   SUPABASE_URL
-#   SUPABASE_SERVICE_ROLE_KEY
-#   RESEND_API_KEY
-#   FROM_EMAIL   (must be a verified sender in your Resend account, e.g. alerts@yourdomain.com)
-# Optional:
-#   BASE_URL     (your Cloudflare Pages URL, e.g. https://spacex-launch-alerts.pages.dev)
+[observability]
+enabled = true
 
 [vars]
-# BASE_URL = "https://spacex-launch-alerts.pages.dev"   # Uncomment and set after deploying Pages
+# SUPABASE_URL = "https://<project-ref>.supabase.co"
+# BASE_URL = "https://spacex-launch-alerts.pages.dev"
+# FROM_EMAIL = "SpaceX Launch Alerts <alerts@example.com>"
+# POSTAL_ADDRESS = "..."
