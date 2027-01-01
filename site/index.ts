@@ -99,7 +99,7 @@ function setUp(): void {
         notice(
           'success',
           'Choices saved',
-          `Emails will go to ${request.email}. There is no confirmation email. Your first digest goes out at the first 00:30 UTC run that finds a launch you follow in the days it covers.`,
+          `Emails will go to ${request.email}, with no confirmation email first. If this address is new, its first digest goes out at the first 00:30 UTC run that finds a launch you follow. If it was already subscribed, these choices replace the old ones.`,
         ),
       );
     } finally {

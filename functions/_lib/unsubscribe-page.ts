@@ -47,7 +47,10 @@ ${homeLink}`,
   }
 }
 
-/** Pages Functions responses ignore public/_headers, so the page relies only on the built stylesheet. */
+/**
+ * `heading` and `message` are fixed copy from this file, not request data, so they go in unescaped.
+ * Pages Functions responses ignore public/_headers, so the page relies only on the built stylesheet.
+ */
 function layout(title: string, heading: string, message: string, actions: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -69,8 +72,8 @@ function layout(title: string, heading: string, message: string, actions: string
 </header>
 <main class="page flex-1 pt-section pb-section">
 <div class="rule max-w-measure pt-8">
-<h1 class="text-title">${escapeHtml(heading)}</h1>
-<p class="mt-4 text-lead text-fg-muted">${escapeHtml(message)}</p>
+<h1 class="text-title">${heading}</h1>
+<p class="mt-4 text-lead text-fg-muted">${message}</p>
 <div class="mt-8 flex flex-wrap gap-3">
 ${actions}
 </div>

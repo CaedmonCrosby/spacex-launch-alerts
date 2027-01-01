@@ -1,8 +1,9 @@
-import { classifyLaunch } from '../daily-worker/src/classify';
+import { classifyLaunch, type SpacecraftFlight } from '../daily-worker/src/classify';
 import type { Category } from '../shared/preferences';
 
+/** `detailed` mode, as the cron uses, because only it lists the spacecraft that decide the crewed type. */
 export const LAUNCHES_URL =
-  'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?format=json&mode=normal&limit=50&lsp__name=SpaceX';
+  'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?format=json&mode=detailed&limit=50&lsp__name=SpaceX';
 
 /**
  * How exactly Launch Library 2 knows the liftoff. For `month` and coarser it sets
@@ -98,6 +99,20 @@ function padLabel(raw: unknown): string | null {
   return parts.length === 0 ? null : parts.join(', ');
 }
 
+/** Read the way daily-worker/src/launch-library.ts reads it, so the page and the emails agree on crewed. */
+function spacecraftFlights(raw: unknown): SpacecraftFlight[] | null {
+  const stages = field(raw, 'rocket', 'spacecraft_stage');
+  if (!Array.isArray(stages)) return null;
+  return stages.map((stage) => {
+    const crew = field(stage, 'launch_crew');
+    const humanRated = field(stage, 'spacecraft', 'spacecraft_config', 'human_rated');
+    return {
+      crewListed: Array.isArray(crew) && crew.length > 0,
+      humanRated: typeof humanRated === 'boolean' ? humanRated : null,
+    };
+  });
+}
+
 function parseLaunch(raw: unknown): PageLaunch | null {
   if (!isObject(raw)) return null;
   const id = text(raw.id);
@@ -125,6 +140,7 @@ function parseLaunch(raw: unknown): PageLaunch | null {
       missionType: text(field(raw, 'mission', 'type')),
       rocketName: rocketName ?? '',
       programNames: programs.map((program) => text(field(program, 'name'))).filter((p) => p !== null),
+      spacecraft: spacecraftFlights(raw),
     }),
   };
 }

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parseLaunchPage } from '../daily-worker/src/launch-library';
 import {
   LAUNCHES_URL,
   countdown,
@@ -32,8 +33,8 @@ function byName(name: string): PageLaunch {
 describe('parseLaunchList on recorded Launch Library 2.3.0 data', () => {
   it('keeps every SpaceX launch in liftoff order', () => {
     const { launches, total } = parsed();
-    expect(launches).toHaveLength(18);
-    expect(total).toBe(18);
+    expect(launches).toHaveLength(19);
+    expect(total).toBe(19);
     const times = launches.map((launch) => launch.net.getTime());
     expect(times).toEqual([...times].sort((a, b) => a - b));
     expect(launches[0]?.name).toBe('Starlink Group 15-21');
@@ -43,11 +44,20 @@ describe('parseLaunchList on recorded Launch Library 2.3.0 data', () => {
     const starlink = byName('Starlink Group 15-21');
     expect(starlink.rocket).toBe('Falcon 9 Block 5');
     expect(starlink.pad).toBe('Space Launch Complex 4E, Vandenberg SFB, CA, USA');
-    expect(starlink.status).toBe('Go for Launch');
+    expect(starlink.status).toBe('Launch Successful');
     expect(starlink.tone).toBe('go');
     expect([...starlink.categories]).toEqual(['starlink']);
     expect(byName('NROL-195').tone).toBe('pending');
     expect(byName('Griffin Mission One').categories.has('major')).toBe(true);
+  });
+
+  it('assigns the same types as the cron, so the filter matches the emails', () => {
+    const worker = new Map(parseLaunchPage(recorded).launches.map((launch) => [launch.id as string, [...launch.categories].sort()]));
+    const { launches } = parsed();
+    expect(worker.size).toBe(launches.length);
+    for (const launch of launches) expect([...launch.categories].sort(), launch.name).toEqual(worker.get(launch.id));
+    expect(byName('Crew-14').categories.has('crewed')).toBe(true);
+    expect(byName('Haven-1').categories.has('crewed')).toBe(false);
   });
 
   it('returns null for anything that is not a launch list', () => {
@@ -102,7 +112,7 @@ describe('nextLaunch and matchesFilter', () => {
   it('picks the first launch still to come with a known day', () => {
     const { launches } = parsed();
     expect(nextLaunch(launches, new Date('2026-12-24T16:00:00Z'))?.name).toBe('Starlink Group 15-21');
-    expect(nextLaunch(launches, new Date('2026-12-27T00:00:00Z'))?.name).toBe('USSF-494');
+    expect(nextLaunch(launches, new Date('2026-12-27T00:00:00Z'))?.name).toBe('Amazon Leo (LF-05)');
   });
 
   it('filters by type and searches name, rocket and pad', () => {
@@ -119,19 +129,20 @@ describe('nextLaunch and matchesFilter', () => {
 describe('loadLaunches', () => {
   const answer = (response: Response) => () => Promise.resolve(response);
 
-  it('asks for SpaceX launches only', async () => {
+  it('asks for SpaceX launches in detailed mode, which lists spacecraft', async () => {
     const urls: string[] = [];
     await loadLaunches((url) => {
       urls.push(url);
       return Promise.resolve(Response.json(recorded));
     });
     expect(new URL(urls[0] ?? '').searchParams.get('lsp__name')).toBe('SpaceX');
+    expect(new URL(urls[0] ?? '').searchParams.get('mode')).toBe('detailed');
     expect(urls).toEqual([LAUNCHES_URL]);
   });
 
   it('returns the list on success', async () => {
     const result = await loadLaunches(answer(Response.json(recorded)));
-    expect(result.ok && result.list.launches.length).toBe(18);
+    expect(result.ok && result.list.launches.length).toBe(19);
   });
 
   it('names each failure', async () => {

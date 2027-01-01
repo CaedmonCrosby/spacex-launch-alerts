@@ -362,7 +362,8 @@ Copy:
 - Every sentence must be true of the code at the commit that ships it. When the alert rules change, change the copy in the same PR.
 - Sentence case for headings and buttons. No em dashes. Plain words.
 - Name things the same way everywhere: "digest", "early alert", "launch types", "how often".
-- Timing and launch type copy on the home page follows the send rules in `daily-worker/src/decide.ts` and `daily-worker/src/classify.ts`. Each launch type description is one `<p>` in `public/index.html` (the crewed one has `id="type-crewed-detail"`), so a rule change is a one-line copy change.
+- Timing and launch type copy on the home page follows the send rules in `daily-worker/src/decide.ts` and `daily-worker/src/classify.ts`. Each launch type description is one `.choice-detail` span in `public/index.html` (the crewed one has `id="type-crewed-detail"`), so a rule change is a one-line copy change.
+- The launches page runs the Worker's `classifyLaunch` on Launch Library 2 `mode=detailed` data, the mode the cron asks for, so its type filter and the emails agree. `test/launch-data.test.ts` checks the two against each other.
 
 Accessibility:
 
