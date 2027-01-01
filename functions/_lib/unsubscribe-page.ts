@@ -7,66 +7,83 @@ export type UnsubscribePage =
   | { readonly kind: 'needs_link' }
   | { readonly kind: 'error' };
 
-const homeLink = `<div class="text-center"><a href="/" class="inline-block px-6 py-3 rounded-2xl bg-white text-[#0a0f1c] font-semibold text-sm hover:bg-amber-100">Go to the home page</a></div>`;
+const homeLink = `<a class="btn btn-secondary" href="/">Go to the home page</a>`;
 
 export function renderUnsubscribePage(page: UnsubscribePage): string {
   switch (page.kind) {
     case 'confirm':
       return layout(
         'Unsubscribe',
-        `<h1 class="text-center text-3xl font-semibold tracking-tight mb-2">Unsubscribe from SpaceX Launch Alerts?</h1>
-<p class="text-center text-slate-400 mb-8">Select Unsubscribe to stop all alert emails.</p>
-<form method="post" action="${escapeHtml(page.formAction)}" class="text-center">
-<button type="submit" class="px-6 py-3 rounded-2xl bg-red-700 hover:bg-red-600 text-sm font-semibold text-white">Unsubscribe</button>
-</form>`,
+        'Unsubscribe from SpaceX Launch Alerts?',
+        'Select Unsubscribe to stop all alert emails.',
+        `<form method="post" action="${escapeHtml(page.formAction)}" class="contents">
+<button type="submit" class="btn btn-primary">Unsubscribe</button>
+</form>
+${homeLink}`,
       );
     case 'unsubscribed':
       return layout(
         'Unsubscribed',
-        `<h1 class="text-center text-3xl font-semibold tracking-tight mb-2">You're unsubscribed</h1>
-<p class="text-center text-slate-400 mb-8">You won't get any more alert emails. To subscribe again, use the form on the home page.</p>
-${homeLink}`,
+        "You're unsubscribed",
+        "You won't get any more alert emails. To subscribe again, use the form on the home page.",
+        homeLink,
       );
     case 'not_found':
       return layout(
         'Link not found',
-        `<h1 class="text-center text-3xl font-semibold tracking-tight mb-2">Link not found</h1>
-<p class="text-center text-slate-400 mb-8">No subscription matches this link. You may have unsubscribed already.</p>
-${homeLink}`,
+        'Link not found',
+        'No subscription matches this link. You may have unsubscribed already.',
+        homeLink,
       );
     case 'needs_link':
-      return layout(
-        'Unsubscribe',
-        `<h1 class="text-center text-3xl font-semibold tracking-tight mb-2">Unsubscribe</h1>
-<p class="text-center text-slate-400 mb-8">Open the unsubscribe link at the bottom of any alert email.</p>
-${homeLink}`,
-      );
+      return layout('Unsubscribe', 'Unsubscribe', 'Open the unsubscribe link at the bottom of any alert email.', homeLink);
     case 'error':
       return layout(
         'Something went wrong',
-        `<h1 class="text-center text-3xl font-semibold tracking-tight mb-2">Something went wrong</h1>
-<p class="text-center text-slate-400 mb-8">We couldn't process your request. Try the link again in a few minutes.</p>
-${homeLink}`,
+        'Something went wrong',
+        "We couldn't process your request. Try the link again in a few minutes.",
+        homeLink,
       );
   }
 }
 
-function layout(title: string, body: string): string {
+/**
+ * `heading` and `message` are fixed copy from this file, not request data, so they go in unescaped.
+ * Pages Functions responses ignore public/_headers, so the page relies only on the built stylesheet.
+ */
+function layout(title: string, heading: string, message: string, actions: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
 <title>${escapeHtml(title)} | SpaceX Launch Alerts</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="bg-[#0a0f1c] text-slate-200 min-h-screen flex items-center justify-center p-6" style="font-family: Inter, system-ui, sans-serif;">
-<main class="w-full max-w-lg">
-<p class="text-center font-semibold text-xl tracking-tight mb-7"><a href="/">SpaceX Launch Alerts</a></p>
-${body}
+<body class="flex min-h-dvh flex-col">
+<header class="site-header">
+<div class="page">
+<a class="wordmark" href="/">SpaceX Launch Alerts</a>
+<nav class="nav" aria-label="Main"><a href="/launches">Launches</a></nav>
+</div>
+</header>
+<main class="page flex-1 pt-section pb-section">
+<div class="rule max-w-measure pt-8">
+<h1 class="text-title">${heading}</h1>
+<p class="mt-4 text-lead text-fg-muted">${message}</p>
+<div class="mt-8 flex flex-wrap gap-3">
+${actions}
+</div>
+</div>
 </main>
+<footer class="border-t border-line">
+<div class="page py-12">
+<p class="max-w-measure text-ui font-normal text-fg-subtle">SpaceX Launch Alerts is an independent project and is not affiliated with SpaceX. Launch data comes from Launch Library 2 by The Space Devs.</p>
+</div>
+</footer>
 </body>
 </html>`;
 }

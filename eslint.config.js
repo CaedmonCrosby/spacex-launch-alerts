@@ -6,7 +6,7 @@ export default defineConfig(
   {
     ignores: [
       'node_modules/**',
-      'public/**',
+      'public/assets/**',
       '.wrangler/**',
       'dist/**',
       'coverage/**',
@@ -32,5 +32,11 @@ export default defineConfig(
   {
     files: ['**/*.js'],
     extends: [tseslint.configs.disableTypeChecked],
+  },
+  {
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: { process: 'readonly', console: 'readonly' },
+    },
   },
 );

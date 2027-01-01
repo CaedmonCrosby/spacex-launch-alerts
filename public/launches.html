@@ -2,475 +2,105 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upcoming SpaceX Launches • SpaceX Launch Alerts</title>
-  <meta name="description" content="Browse all upcoming SpaceX launches with dates, times, rockets, sites, and official links. No account needed.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upcoming launches | SpaceX Launch Alerts</title>
+  <meta name="description" content="Upcoming SpaceX launches from Launch Library 2, with liftoff times in UTC.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-    
-    body { font-family: 'Inter', system_ui, sans-serif; }
-    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; font-weight: 600; letter-spacing: -0.025em; }
-    
-    .space-bg { background: #0a0f1c; }
-    
-    .launch-card {
-      transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
-    }
-    .launch-card:hover {
-      transform: translateY(-3px);
-      border-color: #475569;
-    }
-    
-    .status-badge {
-      font-size: 0.6875rem;
-      font-weight: 600;
-      padding: 1px 9px;
-      border-radius: 9999px;
-      letter-spacing: 0.4px;
-    }
-    
-    .filter-active {
-      background-color: #f97316;
-      color: #0a0f1c;
-      border-color: #f97316;
-    }
-
-    .launch-table {
-      border-collapse: separate;
-      border-spacing: 0 6px;
-    }
-
-    .mission-name {
-      font-weight: 600;
-      letter-spacing: -.015em;
-    }
-
-    .countdown {
-      font-feature-settings: "tnum";
-      font-variant-numeric: tabular-nums;
-    }
-
-    .data-loading { opacity: .6; }
-  </style>
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="/assets/launches.js"></script>
 </head>
-<body class="bg-[#0a0f1c] text-slate-200">
-  <!-- Top nav -->
-  <nav class="border-b border-slate-800 bg-[#0a0f1c]/95 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-x-3">
-        <a href="/" class="flex items-center gap-x-2.5">
-          <div class="w-8 h-8">
-            <svg viewBox="0 0 36 36" class="w-full h-full">
-              <circle cx="18" cy="18" r="17" fill="#0a0f1c" stroke="#334155" stroke-width="1.5"/>
-              <path d="M13 9 L18 4 L23 9 L23 14 L18 27 L13 14 Z" fill="#f97316"/>
-              <circle cx="18" cy="13" r="2" fill="#0a0f1c"/>
-              <path d="M13 20 L11 26 L13 23 Z" fill="#64748b"/>
-              <path d="M23 20 L25 26 L23 23 Z" fill="#64748b"/>
-            </svg>
-          </div>
-          <span class="font-display font-semibold tracking-tight text-lg">SpaceX Launch Alerts</span>
-        </a>
-      </div>
-      <div class="flex items-center gap-3 text-sm">
-        <a href="/" class="text-slate-400 hover:text-slate-200 px-4 py-1.5 rounded-xl transition-colors">← Back to home</a>
-        <a href="/#subscribe" 
-           class="inline-flex px-5 py-2 rounded-2xl bg-white hover:bg-amber-50 active:bg-amber-100 text-sm font-bold text-[#0a0f1c] transition-colors">Subscribe for alerts</a>
-      </div>
-    </div>
-  </nav>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="max-w-7xl mx-auto px-6 pt-9 pb-16">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-4 mb-8">
-      <div>
-        <h1 class="font-display text-4xl md:text-5xl tracking-tighter font-semibold">Upcoming SpaceX Launches</h1>
-        <p class="text-slate-400 mt-2 max-w-prose">Live data from Launch Library 2. Times shown in UTC. Updated frequently.</p>
-      </div>
-      <div class="flex-shrink-0">
-        <a href="/#subscribe" 
-           class="inline-flex items-center justify-center rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold px-6 py-3 transition-colors">
-          Get email alerts for these launches
-        </a>
-      </div>
+  <header class="site-header">
+    <div class="page">
+      <a class="wordmark" href="/">SpaceX Launch Alerts</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/launches" aria-current="page">Launches</a>
+        <a class="btn btn-primary btn-sm" href="/#subscribe">Subscribe</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Filters / Search -->
-    <div class="bg-[#111827] border border-slate-700 rounded-3xl p-5 md:p-6 mb-6">
-      <div class="flex flex-col lg:flex-row gap-4">
-        <!-- Search -->
-        <div class="flex-1">
-          <div class="relative">
-            <input 
-              id="search-input" 
-              type="text" 
-              placeholder="Search mission, rocket, or site..." 
-              class="w-full pl-11 bg-[#0a0f1c] border border-slate-700 text-sm focus:border-orange-500 focus:outline-none rounded-2xl py-3 px-4 placeholder:text-slate-500">
-            <div class="absolute left-4 top-4 text-slate-500">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 01-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-          </div>
+  <main id="main" class="page pb-section">
+    <div class="grid gap-8 pt-section pb-12 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-6">
+        <h1 class="text-title enter">Upcoming SpaceX launches</h1>
+        <p class="mt-4 max-w-measure text-fg-muted enter" style="--i: 2">The next launches Launch Library 2 lists, up to 50. Times are in UTC. The list reloads every 6 minutes while this page is open.</p>
+      </div>
+
+      <section id="next" class="rule pt-4 lg:col-span-6" aria-labelledby="next-label" aria-busy="true">
+        <h2 id="next-label" class="label">Next launch</h2>
+        <div id="next-body" class="mt-4">
+          <span class="skeleton w-2/3"></span>
+          <span class="skeleton mt-4 w-1/3"></span>
+          <span class="skeleton mt-8 h-12 w-1/2"></span>
         </div>
+      </section>
+    </div>
 
-        <!-- Quick type filters -->
-        <div class="flex flex-wrap gap-2 items-center">
-          <div class="text-xs uppercase tracking-widest text-slate-500 self-center px-1">Filter:</div>
-          
-          <button data-filter-type="all" class="quick-filter filter-active px-4 py-1.5 text-xs font-semibold rounded-full border border-transparent transition-colors">All</button>
-          <button data-filter-type="starship" class="quick-filter px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-600 hover:bg-slate-800 transition-colors">Starship</button>
-          <button data-filter-type="starlink" class="quick-filter px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-600 hover:bg-slate-800 transition-colors">Starlink</button>
-          <button data-filter-type="crewed" class="quick-filter px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-600 hover:bg-slate-800 transition-colors">Crewed</button>
-          <button data-filter-type="major" class="quick-filter px-4 py-1.5 text-xs font-semibold rounded-full border border-slate-600 hover:bg-slate-800 transition-colors">Major</button>
-          
-          <button id="reset-filters" 
-                  class="ml-1 text-xs px-3 py-1.5 text-slate-400 hover:text-slate-200 border border-transparent rounded-full transition-colors">Clear</button>
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" class="sr-only">Launch list</h2>
+
+      <div class="grid gap-4 pb-6 lg:grid-cols-12 lg:items-end lg:gap-6">
+        <fieldset class="lg:col-span-7">
+          <legend class="field-label mb-2">Launch type</legend>
+          <div class="segments" id="type-filter">
+            <label class="segment"><input type="radio" name="type" value="all" checked><span>All</span></label>
+            <label class="segment"><input type="radio" name="type" value="starship"><span>Starship</span></label>
+            <label class="segment"><input type="radio" name="type" value="starlink"><span>Starlink</span></label>
+            <label class="segment"><input type="radio" name="type" value="crewed"><span>Crewed</span></label>
+            <label class="segment"><input type="radio" name="type" value="artemis"><span>Artemis</span></label>
+            <label class="segment"><input type="radio" name="type" value="major"><span>Major</span></label>
+          </div>
+        </fieldset>
+
+        <div class="lg:col-span-5">
+          <label class="field-label mb-2 flex items-center justify-between gap-3" for="search">
+            <span>Search missions, rockets and pads</span>
+            <span class="kbd" aria-hidden="true">/</span>
+          </label>
+          <input class="field-input" id="search" type="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
         </div>
       </div>
-    </div>
 
-    <!-- Results summary -->
-    <div class="flex items-center justify-between mb-4 px-1">
-      <div id="results-count" class="text-sm text-slate-400 font-medium">Loading upcoming launches...</div>
-      <div class="text-xs text-slate-500">All times UTC • <span class="font-mono">NET = No Earlier Than</span></div>
-    </div>
-
-    <!-- Launches grid -->
-    <div id="launches-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-
-    <!-- Empty state -->
-    <div id="empty-state" class="hidden text-center py-14 px-6 bg-[#111827] border border-slate-700 rounded-3xl">
-      <div class="mx-auto w-12 h-12 mb-4 opacity-75">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-        </svg>
+      <div class="flex min-h-12 flex-wrap items-center justify-between gap-3 border-t border-line-strong py-3">
+        <p id="list-count" class="font-mono text-ui font-normal text-fg-muted" role="status">Loading launches from Launch Library 2</p>
+        <button id="clear-filters" class="btn btn-secondary btn-sm" type="button" hidden>Clear filters</button>
       </div>
-      <div class="text-xl font-semibold">No matching launches found</div>
-      <p class="mt-1 text-slate-400">Try clearing filters or check back later.</p>
-      <button onclick="resetAllFilters()" class="mt-5 text-sm px-5 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600">Show all upcoming</button>
+
+      <div id="list-notice"></div>
+
+      <div class="manifest-head label" aria-hidden="true">
+        <span>Liftoff</span>
+        <span>Mission</span>
+        <span>Pad</span>
+        <span>Status</span>
+      </div>
+
+      <ol id="launch-list" aria-busy="true" aria-describedby="list-count">
+        <li class="manifest-row" aria-hidden="true"><span class="skeleton w-3/4"></span><span class="skeleton w-2/3"></span><span class="skeleton w-1/2"></span><span class="skeleton w-1/2"></span></li>
+        <li class="manifest-row" aria-hidden="true"><span class="skeleton w-3/4"></span><span class="skeleton w-1/2"></span><span class="skeleton w-2/3"></span><span class="skeleton w-1/2"></span></li>
+        <li class="manifest-row" aria-hidden="true"><span class="skeleton w-3/4"></span><span class="skeleton w-3/4"></span><span class="skeleton w-1/2"></span><span class="skeleton w-1/2"></span></li>
+        <li class="manifest-row" aria-hidden="true"><span class="skeleton w-3/4"></span><span class="skeleton w-2/3"></span><span class="skeleton w-1/3"></span><span class="skeleton w-1/2"></span></li>
+        <li class="manifest-row" aria-hidden="true"><span class="skeleton w-3/4"></span><span class="skeleton w-1/2"></span><span class="skeleton w-2/3"></span><span class="skeleton w-1/2"></span></li>
+      </ol>
+
+      <p class="mt-8 max-w-measure text-ui font-normal text-fg-subtle">Emails include a launch only once Launch Library 2 confirms its day. Launch data comes from <a class="link" href="https://thespacedevs.com/llapi">Launch Library 2</a> by The Space Devs.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="page flex flex-col gap-6 py-12 md:flex-row md:items-start md:justify-between">
+      <p class="max-w-measure text-ui font-normal text-fg-subtle">SpaceX Launch Alerts is an independent project and is not affiliated with SpaceX. Launch data comes from Launch Library 2 by The Space Devs. To unsubscribe, use the link at the bottom of any alert email.</p>
+      <nav class="nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#subscribe">Subscribe</a>
+      </nav>
     </div>
-
-    <!-- Loading skeleton -->
-    <div id="loading-skeleton" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-      <div class="h-60 bg-[#111827] border border-slate-700 animate-pulse rounded-3xl"></div>
-      <div class="h-60 bg-[#111827] border border-slate-700 animate-pulse rounded-3xl"></div>
-      <div class="h-60 bg-[#111827] border border-slate-700 animate-pulse rounded-3xl"></div>
-    </div>
-
-    <!-- Info footer -->
-    <div class="mt-10 text-xs text-center text-slate-500">
-      Data provided by <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener" class="underline hover:text-slate-400">Launch Library 2</a>. 
-      This page is public and requires no login. For personalized email alerts, <a href="/#subscribe" class="underline hover:text-slate-400">subscribe here</a>.
-    </div>
-  </div>
-
-  <script>
-    const API_URL = 'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=40&format=json';
-
-    let allLaunches = [];
-    let currentFilter = 'all';
-    let currentSearch = '';
-
-    function formatDate(dateStr) {
-      if (!dateStr) return 'TBD';
-      try {
-        const d = new Date(dateStr);
-        return d.toLocaleString('en-US', { 
-          month: 'short', day: 'numeric', year: 'numeric',
-          hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false
-        }) + ' UTC';
-      } catch {
-        return dateStr;
-      }
-    }
-
-    function getCountdown(net) {
-      if (!net) return 'TBD';
-      const now = new Date();
-      const launch = new Date(net);
-      const diff = launch.getTime() - now.getTime();
-      
-      if (diff < 0) return 'Launched';
-      
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      
-      if (days > 0) return `In ${days}d ${hours}h`;
-      if (hours > 0) return `In ${hours}h`;
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      return `In ${mins}m`;
-    }
-
-    function getLaunchType(launch) {
-      const name = (launch.name || '').toLowerCase();
-      const rocket = (launch.rocket?.configuration?.name || '').toLowerCase();
-      const mission = (launch.mission?.name || '').toLowerCase();
-      const full = `${name} ${rocket} ${mission}`;
-
-      if (full.includes('starship')) return 'starship';
-      if (full.includes('starlink')) return 'starlink';
-      if (full.includes('crew') || full.includes('dragon') || full.includes('polaris')) return 'crewed';
-      if (full.includes('artemis') || full.includes('sls') || full.includes('orion')) return 'artemis';
-      if (full.includes('national security') || full.includes('nssl') || full.includes('gps') || full.includes('jwst') || 
-          full.includes('heavy') || full.includes('falcon heavy')) return 'major';
-      
-      return 'other';
-    }
-
-    function categorizeLabel(type) {
-      switch(type) {
-        case 'starship': return { label: 'Starship', cls: 'bg-violet-900 text-violet-300 border-violet-800' };
-        case 'starlink': return { label: 'Starlink', cls: 'bg-sky-900 text-sky-300 border-sky-800' };
-        case 'crewed': return { label: 'Crewed', cls: 'bg-emerald-900 text-emerald-300 border-emerald-800' };
-        case 'artemis': return { label: 'Artemis', cls: 'bg-amber-900 text-amber-300 border-amber-800' };
-        case 'major': return { label: 'Major', cls: 'bg-orange-900 text-orange-300 border-orange-800' };
-        default: return { label: 'SpaceX', cls: 'bg-slate-800 text-slate-400 border-slate-700' };
-      }
-    }
-
-    function filterLaunches() {
-      let filtered = allLaunches;
-
-      // Search filter
-      if (currentSearch) {
-        const q = currentSearch.toLowerCase();
-        filtered = filtered.filter(l => 
-          (l.name || '').toLowerCase().includes(q) ||
-          (l.rocket?.configuration?.name || '').toLowerCase().includes(q) ||
-          (l.pad?.name || '').toLowerCase().includes(q) ||
-          (l.pad?.location?.name || '').toLowerCase().includes(q)
-        );
-      }
-
-      // Type filter
-      if (currentFilter !== 'all') {
-        filtered = filtered.filter(l => getLaunchType(l) === currentFilter);
-      }
-
-      return filtered;
-    }
-
-    function renderLaunches() {
-      const grid = document.getElementById('launches-grid');
-      const skeleton = document.getElementById('loading-skeleton');
-      const empty = document.getElementById('empty-state');
-      const countEl = document.getElementById('results-count');
-
-      skeleton.classList.add('hidden');
-      grid.innerHTML = '';
-      empty.classList.add('hidden');
-
-      const filtered = filterLaunches();
-
-      countEl.textContent = `${filtered.length} upcoming SpaceX launch${filtered.length === 1 ? '' : 'es'}`;
-
-      if (filtered.length === 0) {
-        empty.classList.remove('hidden');
-        return;
-      }
-
-      filtered.forEach(launch => {
-        const type = getLaunchType(launch);
-        const cat = categorizeLabel(type);
-        const net = launch.net || launch.window_start;
-        const dateDisplay = formatDate(net);
-        const countdown = getCountdown(net);
-
-        const mission = launch.name || 'Unknown Mission';
-        const rocket = launch.rocket?.configuration?.name || 'Unknown rocket';
-        const site = launch.pad?.name || launch.pad?.location?.name || 'Unknown site';
-        const status = launch.status?.name || 'Unknown';
-
-        const statusCls = status.toLowerCase().includes('go') || status.toLowerCase().includes('success') 
-          ? 'bg-emerald-900 text-emerald-300 border-emerald-800' 
-          : 'bg-slate-700 text-slate-300 border-slate-600';
-
-        // Links
-        const links = [];
-        if (launch.infoURLs && launch.infoURLs.length) {
-          const wiki = launch.infoURLs.find(u => /wikipedia/i.test(u));
-          if (wiki) links.push({ label: 'Wikipedia', href: wiki });
-        }
-        if (launch.vidURLs && launch.vidURLs.length) {
-          links.push({ label: 'Watch', href: launch.vidURLs[0] });
-        }
-        if (launch.rocket?.configuration?.wikiURL) links.push({ label: 'Rocket', href: launch.rocket.configuration.wikiURL });
-        
-        const linkHTML = links.length 
-          ? links.map(l => `<a href="${l.href}" target="_blank" rel="noopener" class="inline-block px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-orange-300 border border-slate-700">${l.label}</a>`).join('')
-          : `<span class="text-xs text-slate-500">Links pending</span>`;
-
-        const card = document.createElement('div');
-        card.className = `launch-card bg-[#111827] border border-slate-700 rounded-3xl p-5 flex flex-col`;
-        
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="mission-name text-xl leading-tight tracking-tight mb-0.5">${mission}</div>
-              <div class="text-sm text-orange-300/90">${rocket}</div>
-            </div>
-            <div class="flex-shrink-0">
-              <span class="status-badge ${cat.cls} border">${cat.label}</span>
-            </div>
-          </div>
-
-          <div class="my-4 space-y-1.5">
-            <div class="flex items-baseline justify-between text-sm">
-              <div class="text-slate-400">NET</div>
-              <div class="font-mono text-right text-sm font-medium">${dateDisplay}</div>
-            </div>
-            
-            <div class="flex items-baseline justify-between text-sm">
-              <div class="text-slate-400">Countdown</div>
-              <div class="font-mono text-right font-semibold text-orange-400 countdown">${countdown}</div>
-            </div>
-
-            <div class="flex items-baseline justify-between text-sm">
-              <div class="text-slate-400">Site</div>
-              <div class="text-right text-sm">${site}</div>
-            </div>
-            
-            <div class="flex items-baseline justify-between text-sm">
-              <div class="text-slate-400">Status</div>
-              <div><span class="status-badge ${statusCls} border">${status}</span></div>
-            </div>
-          </div>
-
-          <div class="mt-auto pt-3 border-t border-slate-700 flex flex-wrap gap-2">
-            ${linkHTML}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function applyFilters() {
-      renderLaunches();
-    }
-
-    function initFilters() {
-      const searchInput = document.getElementById('search-input');
-      const quickFilters = document.querySelectorAll('.quick-filter');
-      const resetBtn = document.getElementById('reset-filters');
-
-      // Search
-      let searchTimeout;
-      searchInput.addEventListener('input', () => {
-        clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => {
-          currentSearch = searchInput.value.trim();
-          applyFilters();
-        }, 140);
-      });
-
-      // Quick type filters
-      quickFilters.forEach(btn => {
-        btn.addEventListener('click', () => {
-          quickFilters.forEach(b => b.classList.remove('filter-active'));
-          btn.classList.add('filter-active');
-          
-          currentFilter = btn.dataset.filterType || 'all';
-          applyFilters();
-        });
-      });
-
-      resetBtn.addEventListener('click', () => {
-        resetAllFilters();
-      });
-
-      // Keyboard: "/" focuses search
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
-          e.preventDefault();
-          searchInput.focus();
-        }
-      });
-    }
-
-    function resetAllFilters() {
-      document.getElementById('search-input').value = '';
-      currentSearch = '';
-      currentFilter = 'all';
-
-      document.querySelectorAll('.quick-filter').forEach(b => b.classList.remove('filter-active'));
-      document.querySelector('.quick-filter[data-filter-type="all"]').classList.add('filter-active');
-
-      applyFilters();
-    }
-
-    function categorizeLaunch(launch) {
-      // Used for initial "other" filter but we just use getLaunchType internally
-    }
-
-    async function fetchLaunches() {
-      const grid = document.getElementById('launches-grid');
-      const skeleton = document.getElementById('loading-skeleton');
-      const countEl = document.getElementById('results-count');
-
-      try {
-        const res = await fetch(API_URL, { 
-          headers: { 'Accept': 'application/json' } 
-        });
-        
-        if (!res.ok) throw new Error('Launch Library API error: ' + res.status);
-
-        const json = await res.json();
-        const results = json.results || [];
-
-        // Filter only SpaceX on client
-        allLaunches = results.filter(launch => {
-          const provider = launch.launch_service_provider?.name || '';
-          return /spacex/i.test(provider);
-        });
-
-        // Sort by net ascending
-        allLaunches.sort((a, b) => {
-          const ta = new Date(a.net || a.window_start || '9999');
-          const tb = new Date(b.net || b.window_start || '9999');
-          return ta - tb;
-        });
-
-        skeleton.classList.add('hidden');
-        document.getElementById('launches-grid').classList.remove('hidden');
-        
-        // Initial render
-        renderLaunches();
-        
-      } catch (err) {
-        console.error(err);
-        skeleton.classList.add('hidden');
-        countEl.textContent = 'Failed to load launches';
-        
-        grid.innerHTML = `
-          <div class="col-span-full bg-[#111827] border border-red-900/70 text-red-300 p-8 rounded-3xl text-center">
-            <div class="font-semibold mb-1">Could not load launch data</div>
-            <p class="text-sm text-red-400/80">Launch Library 2 may be temporarily unavailable. Please refresh in a minute or <a href="/" class="underline">return to the homepage</a>.</p>
-            <button onclick="location.reload()" class="mt-5 px-5 py-2 rounded-2xl bg-red-950 hover:bg-red-900 border border-red-900 text-sm">Retry</button>
-          </div>
-        `;
-      }
-    }
-
-    function boot() {
-      // Tailwind is CDN
-      initFilters();
-      
-      // Default: "all" filter is active
-      const allFilterBtn = document.querySelector('.quick-filter[data-filter-type="all"]');
-      if (allFilterBtn) allFilterBtn.classList.add('filter-active');
-
-      fetchLaunches();
-
-      // Auto-refresh every 6 minutes to stay reasonably fresh
-      setInterval(() => {
-        if (!document.hidden) fetchLaunches();
-      }, 1000 * 60 * 6);
-    }
-
-    window.resetAllFilters = resetAllFilters;
-    window.addEventListener('DOMContentLoaded', boot);
-  </script>
+  </footer>
 </body>
 </html>
