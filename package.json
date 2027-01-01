@@ -13,14 +13,17 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:db": "vitest run --config vitest.db.config.ts",
     "deploy:pages": "wrangler pages deploy ./public --project-name=spacex-launch-alerts",
-    "deploy:worker": "cd daily-worker && wrangler deploy"
+    "deploy:worker": "wrangler deploy --config daily-worker/wrangler.toml"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "eslint": "^10.17.0",
+    "pg": "^8.23.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2",
