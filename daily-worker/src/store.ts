@@ -29,7 +29,7 @@ export interface Subscriber {
 export interface SubscriberPage {
   readonly subscribers: readonly Subscriber[];
   readonly invalid: readonly { readonly id: string; readonly reason: string }[];
-  /** Pass as `after` for the next page. `null` when this page was empty. */
+  /** The ID to pass as `after` for the next page, or `null` when this page was empty. */
   readonly lastId: SubscriberId | null;
   readonly rowCount: number;
 }

@@ -6,8 +6,8 @@ import type { RenderedEmail } from './email';
 export const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
 
 /**
- * The exact JSON sent to Resend. A retry must send this string unchanged:
- * Resend rejects a reused idempotency key whose body differs.
+ * The exact JSON sent to Resend. A retry must send this string unchanged,
+ * because Resend rejects a reused idempotency key whose body differs.
  */
 export function resendRequestBody(input: {
   readonly from: string;

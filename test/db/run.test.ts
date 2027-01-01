@@ -7,7 +7,7 @@ import { runAlerts, type RunDeps, type RunReport } from '../../daily-worker/src/
 import { supabaseAlertStore, type AlertStore } from '../../daily-worker/src/store';
 import { fakeResend } from '../fake-resend';
 import { testLaunch } from '../launches';
-import { createTestDatabase, rpcFetch, type TestDatabase } from './harness';
+import { createTestDatabase, rpcFetch, type TestDatabase } from './database';
 
 const CONFIG = {
   siteUrl: 'https://alerts.example',

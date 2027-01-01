@@ -37,7 +37,7 @@ export interface RunReport {
   claimed: number;
   sent: number;
   rejected: number;
-  /** Still pending: the outcome is unknown, or the run stopped before sending. */
+  /** Emails left pending because the outcome is unknown or the run stopped before sending them. */
   unresolved: number;
   /** Another run claimed first, or the subscriber left. */
   conflicts: number;

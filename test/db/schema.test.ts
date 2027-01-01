@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createTestDatabase, type TestDatabase } from './harness';
+import { createTestDatabase, type TestDatabase } from './database';
 
 const TABLES = ['subscribers', 'alert_emails', 'notified_launches'] as const;
 const FUNCTION_CALLS = [

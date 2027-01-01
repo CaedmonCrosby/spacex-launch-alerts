@@ -22,7 +22,7 @@ const CARGO_PROGRAMS = new Set(['Commercial Resupply Services']);
 /**
  * Launch Library 2 structured fields decide each category. Names are read only
  * for tokens that have no structured field: Starlink missions without the
- * program, Starship HLS flights (no Artemis program yet), and GPS.
+ * program, Starship HLS flights that have no Artemis program yet, and GPS.
  */
 export function classifyLaunch(launch: ClassifierInput): ReadonlySet<Category> {
   const programs = new Set(launch.programNames);

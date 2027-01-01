@@ -77,7 +77,7 @@ function json(body: unknown, status: number): Response {
   });
 }
 
-/** 32 random bytes, base64url without padding: 43 characters. */
+/** 32 random bytes as base64url without padding, which is 43 characters. */
 export function randomUnsubscribeToken(): UnsubscribeToken {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const base64 = btoa(String.fromCharCode(...bytes));
