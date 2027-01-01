@@ -9,6 +9,12 @@ function categoriesByName(json: unknown): Record<string, string[]> {
   return Object.fromEntries(page.launches.map((launch) => [launch.name, [...launch.categories].sort()]));
 }
 
+function upcomingLaunch(missionName: string): (typeof upcoming.results)[number] {
+  const found = upcoming.results.find((launch) => launch.mission.name === missionName);
+  if (found === undefined) throw new Error(`fixture has no ${missionName}`);
+  return found;
+}
+
 describe('classifyLaunch on recorded Launch Library 2.3.0 data', () => {
   it('classifies upcoming SpaceX launches from structured fields', () => {
     expect(categoriesByName(upcoming)).toEqual({
@@ -21,8 +27,9 @@ describe('classifyLaunch on recorded Launch Library 2.3.0 data', () => {
       'Griffin Mission One': ['major'],
       'Starlink Group 30-1 (Starship Flight 17)': ['starlink', 'starship'],
       'Crew-14': ['crewed'],
-      'Haven-1': ['crewed'],
-      'SpaceX HLS LEO Demo': ['artemis', 'crewed', 'starship'],
+      'Crew-15': ['crewed'],
+      'Haven-1': [],
+      'SpaceX HLS LEO Demo': ['artemis', 'starship'],
       'Dragon CRS-2 SpX-36': ['major'],
       'Cygnus CRS-2 NG-22': ['major'],
       'Vast-PAM-1 (Vast ISS Mission 1)': ['crewed'],
@@ -35,6 +42,25 @@ describe('classifyLaunch on recorded Launch Library 2.3.0 data', () => {
 
   it('does not count a cargo Dragon as crewed', () => {
     expect(categoriesByName(upcoming)['Dragon CRS-2 SpX-36']).not.toContain('crewed');
+  });
+
+  it('does not count uncrewed flights of hardware built for crews as crewed', () => {
+    const categories = categoriesByName(upcoming);
+    expect(categories['Haven-1']).not.toContain('crewed');
+    expect(categories['SpaceX HLS LEO Demo']).not.toContain('crewed');
+  });
+
+  it('counts a human-rated spacecraft as crewed before its crew is listed', () => {
+    const crew15 = upcomingLaunch('Crew-15');
+    expect(crew15.rocket.spacecraft_stage[0]?.launch_crew).toEqual([]);
+    expect(categoriesByName(upcoming)['Crew-15']).toEqual(['crewed']);
+  });
+
+  it('falls back to mission type when Launch Library sends no spacecraft data', () => {
+    const haven = upcomingLaunch('Haven-1');
+    const withoutSpacecraft = { ...haven, rocket: { configuration: haven.rocket.configuration } };
+    const page = parseLaunchPage({ next: null, results: [withoutSpacecraft] });
+    expect([...(page.launches[0]?.categories ?? [])]).toEqual(['crewed']);
   });
 
   it('counts private crewed flights whose names say nothing about crew', () => {

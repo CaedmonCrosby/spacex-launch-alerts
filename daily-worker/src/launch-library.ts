@@ -48,6 +48,16 @@ const launchSchema = z.object({
   launch_service_provider: named,
   rocket: z.object({
     configuration: z.object({ name: z.string().min(1), full_name: z.string().nullish() }),
+    spacecraft_stage: z
+      .array(
+        z.object({
+          launch_crew: z.array(z.unknown()).nullish(),
+          spacecraft: z
+            .object({ spacecraft_config: z.object({ human_rated: z.boolean().nullish() }).nullish() })
+            .nullish(),
+        }),
+      )
+      .nullish(),
   }),
   mission: z.object({ name: z.string().nullish(), type: z.string().nullish() }).nullish(),
   pad: z.object({ name: z.string().nullish(), location: named.nullish() }).nullish(),
@@ -123,6 +133,11 @@ export function parseLaunchPage(json: unknown): LaunchPage {
         missionType: raw.mission?.type ?? null,
         rocketName: raw.rocket.configuration.name,
         programNames: (raw.program ?? []).map((program) => program.name),
+        spacecraft:
+          raw.rocket.spacecraft_stage?.map((flight) => ({
+            crewListed: (flight.launch_crew ?? []).length > 0,
+            humanRated: flight.spacecraft?.spacecraft_config?.human_rated ?? null,
+          })) ?? null,
       }),
     });
   }
@@ -140,7 +155,7 @@ export async function fetchSpaceXLaunches(input: {
 }): Promise<{ readonly launches: readonly Launch[]; readonly skipped: readonly SkippedLaunch[] }> {
   const params = new URLSearchParams({
     format: 'json',
-    mode: 'normal',
+    mode: 'detailed',
     limit: '100',
     lsp__name: 'SpaceX',
     net__lte: input.until.toISOString(),

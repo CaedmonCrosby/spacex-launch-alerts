@@ -20,8 +20,8 @@ describe('parseLaunchPage', () => {
       name: 'Starlink Group 15-21',
       rocket: 'Falcon 9 Block 5',
       pad: 'Space Launch Complex 4E, Vandenberg SFB, CA, USA',
-      status: 'Go for Launch',
-      net: new Date('2026-12-26T19:18:00Z'),
+      status: 'Launch Successful',
+      net: new Date('2026-12-26T22:28:02Z'),
       netPrecision: 'time',
     });
   });
@@ -73,6 +73,7 @@ describe('fetchSpaceXLaunches', () => {
     const firstUrl = new URL(String(fetch.mock.calls[0]?.[0]));
     expect(firstUrl.origin + firstUrl.pathname).toBe(`${LAUNCH_LIBRARY_URL}/launches/upcoming/`);
     expect(firstUrl.searchParams.get('lsp__name')).toBe('SpaceX');
+    expect(firstUrl.searchParams.get('mode')).toBe('detailed');
     expect(firstUrl.searchParams.get('net__lte')).toBe('2027-01-07T00:00:00.000Z');
     expect(fetch.mock.calls[1]?.[0]).toBe(second);
   });

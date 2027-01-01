@@ -7,7 +7,7 @@
    "id": "8ce07863-00fd-4a90-b3e2-d1811a8f4f9d",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/8ce07863-00fd-4a90-b3e2-d1811a8f4f9d/?format=json",
    "name": "Falcon 9 Block 5 | Fram2",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-fram2",
    "launch_designator": "2025-066",
    "status": {
@@ -31,7 +31,7 @@
    "failreason": "",
    "hashtag": null,
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
     "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
     "name": "SpaceX",
@@ -39,30 +39,324 @@
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 8291,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 849,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/849/?format=json",
+      "destination": "Low Earth Orbit",
+      "mission_end": "2025-04-04T16:19:28Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 291,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/291/?format=json",
+       "name": "Crew Dragon Resilience",
+       "serial_number": "C207",
+       "is_placeholder": false,
+       "in_space": false,
+       "time_in_space": "P179DT18H19M30S",
+       "time_docked": "P165DT19H56M",
+       "flights_count": 4,
+       "mission_ends_count": 4,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon Resilience was used for the Crew-1 mission.",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/?format=json",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P136DT17H5M56S"
+      },
+      "duration": "P3DT14H32M38S",
+      "turn_around_time": "P197DT18H9M56S",
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 5081,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 836,
+         "name": "Jannicke Mikkelsen"
+        }
+       },
+       {
+        "id": 5080,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 837,
+         "name": "Rabea Rogge"
+        }
+       },
+       {
+        "id": 5082,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 835,
+         "name": "Chun Wang"
+        }
+       },
+       {
+        "id": 5083,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 838,
+         "name": "Eric Philips"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 5081,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 836,
+         "name": "Jannicke Mikkelsen"
+        }
+       },
+       {
+        "id": 5080,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 837,
+         "name": "Rabea Rogge"
+        }
+       },
+       {
+        "id": 5082,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 835,
+         "name": "Chun Wang"
+        }
+       },
+       {
+        "id": 5083,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 838,
+         "name": "Eric Philips"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 6872,
@@ -78,45 +372,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
     "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -124,14 +385,6 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
@@ -155,22 +408,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -194,7 +439,7 @@
    "id": "b69cfada-3320-4331-89e1-aaa8b49e6a9c",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/b69cfada-3320-4331-89e1-aaa8b49e6a9c/?format=json",
    "name": "Falcon 9 Block 5 | Polaris Dawn",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-polaris-dawn",
    "launch_designator": "2024-161",
    "status": {
@@ -218,7 +463,7 @@
    "failreason": "",
    "hashtag": null,
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
     "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
     "name": "SpaceX",
@@ -226,30 +471,324 @@
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 7534,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 774,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/774/?format=json",
+      "destination": "Low Earth Orbit",
+      "mission_end": "2024-09-15T07:36:54Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 291,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/291/?format=json",
+       "name": "Crew Dragon Resilience",
+       "serial_number": "C207",
+       "is_placeholder": false,
+       "in_space": false,
+       "time_in_space": "P179DT18H19M30S",
+       "time_docked": "P165DT19H56M",
+       "flights_count": 4,
+       "mission_ends_count": 4,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon Resilience was used for the Crew-1 mission.",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/?format=json",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P136DT17H5M56S"
+      },
+      "duration": "P4DT22H13M5S",
+      "turn_around_time": "P1086DT10H16M49S",
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 3609,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 657,
+         "name": "Jared Isaacman"
+        }
+       },
+       {
+        "id": 3610,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 716,
+         "name": "Scott Poteet"
+        }
+       },
+       {
+        "id": 3612,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 718,
+         "name": "Anna Menon"
+        }
+       },
+       {
+        "id": 3611,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 717,
+         "name": "Sarah Gillis"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 3613,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 657,
+         "name": "Jared Isaacman"
+        }
+       },
+       {
+        "id": 3614,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 716,
+         "name": "Scott Poteet"
+        }
+       },
+       {
+        "id": 3616,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 718,
+         "name": "Anna Menon"
+        }
+       },
+       {
+        "id": 3615,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 717,
+         "name": "Sarah Gillis"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 5954,
@@ -265,45 +804,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
     "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -311,14 +817,6 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
@@ -342,22 +840,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -369,32 +859,8 @@
    "webcast_live": false,
    "program": [
     {
-     "response_mode": "normal",
      "id": 40,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/40/?format=json",
-     "name": "Polaris",
-     "info_url": "https://polarisprogram.com/",
-     "wiki_url": "https://en.wikipedia.org/wiki/Polaris_program",
-     "description": "The Polaris program is a private spaceflight program organized by entrepreneur J",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 121,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-       "name": "SpaceX",
-       "abbrev": "SpX",
-       "type": {
-        "id": 3,
-        "name": "Commercial"
-       }
-      }
-     ],
-     "start_date": "2024-08-26T07:38:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "Polaris"
     }
    ],
    "orbital_launch_attempt_count": 6754,
@@ -408,9 +874,9 @@
   },
   {
    "id": "621d64e6-0513-45dc-8ffa-c9fd56518398",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/621d64e6-0513-45dc-8ffa-c9fd56518398/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/621d64e6-0513-45dc-8ffa-c9fd56518398/",
    "name": "Falcon 9 Block 5 | Inspiration4",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-inspiration4",
    "launch_designator": "2021-084",
    "status": {
@@ -429,38 +895,332 @@
    "failreason": "",
    "hashtag": "Inspiration4",
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 2825,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 590,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/590/",
+      "destination": "Low Earth Orbit",
+      "mission_end": "2021-09-19T23:07:00Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 291,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/291/",
+       "name": "Crew Dragon Resilience",
+       "serial_number": "C207",
+       "is_placeholder": false,
+       "in_space": false,
+       "time_in_space": "P179DT18H19M30S",
+       "time_docked": "P165DT19H56M",
+       "flights_count": 4,
+       "mission_ends_count": 4,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon Resilience was used for the Crew-1 mission.",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P136DT17H5M56S"
+      },
+      "duration": "P3DT23H4M4S",
+      "turn_around_time": "P136DT17H5M56S",
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 3174,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 657,
+         "name": "Jared Isaacman"
+        }
+       },
+       {
+        "id": 3202,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 660,
+         "name": "Sian Proctor"
+        }
+       },
+       {
+        "id": 3203,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 661,
+         "name": "Chris Sembroski"
+        }
+       },
+       {
+        "id": 3180,
+        "role": {
+         "role": "Flight Surgeon"
+        },
+        "astronaut": {
+         "id": 658,
+         "name": "Hayley Arceneaux"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 3175,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 657,
+         "name": "Jared Isaacman"
+        }
+       },
+       {
+        "id": 3204,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 660,
+         "name": "Sian Proctor"
+        }
+       },
+       {
+        "id": 3205,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 661,
+         "name": "Chris Sembroski"
+        }
+       },
+       {
+        "id": 3181,
+        "role": {
+         "role": "Flight Surgeon"
+        },
+        "astronaut": {
+         "id": 658,
+         "name": "Hayley Arceneaux"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 1232,
@@ -476,45 +1236,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/87/",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -522,21 +1249,13 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
     "location": {
      "response_mode": "normal",
      "id": 27,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/27/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/27/",
      "name": "Kennedy Space Center, FL, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -553,22 +1272,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -592,7 +1303,7 @@
    "id": "88b4b179-c4ed-4bd1-868d-ced568a2342a",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/88b4b179-c4ed-4bd1-868d-ced568a2342a/?format=json",
    "name": "Falcon 9 Block 5 | Crew-11",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-crew-11",
    "launch_designator": "2025-166",
    "status": {
@@ -601,7 +1312,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)"
    },
-   "last_updated": "2025-08-26T11:16:46Z",
+   "last_updated": "2026-12-26T03:25:31Z",
    "net": "2025-08-01T15:43:42Z",
    "net_precision": {
     "id": 0,
@@ -616,7 +1327,7 @@
    "failreason": "",
    "hashtag": null,
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
     "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
     "name": "SpaceX",
@@ -624,30 +1335,324 @@
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 7598,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 862,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/862/?format=json",
+      "destination": "International Space Station",
+      "mission_end": "2026-01-15T08:41:36Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 289,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/289/?format=json",
+       "name": "Crew Dragon Endeavour",
+       "serial_number": "C206",
+       "is_placeholder": false,
+       "in_space": false,
+       "time_in_space": "P868DT14H14M29S",
+       "time_docked": "P858DT15H30M4S",
+       "flights_count": 6,
+       "mission_ends_count": 6,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon 6 is the Crew Dragon spacecraft launched on the SpaceX DM-2 demonstr",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/?format=json",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P150DT11H44M11S"
+      },
+      "duration": "P166DT16H57M54S",
+      "turn_around_time": "P280DT8H14M40S",
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 4857,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 575,
+         "name": "Zena Cardman"
+        }
+       },
+       {
+        "id": 5077,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 500,
+         "name": "Edward Michael Fincke"
+        }
+       },
+       {
+        "id": 5079,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 834,
+         "name": "Oleg Vladimirovich Platonov"
+        }
+       },
+       {
+        "id": 5078,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 293,
+         "name": "Kimiya Yui"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 4857,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 575,
+         "name": "Zena Cardman"
+        }
+       },
+       {
+        "id": 879,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 500,
+         "name": "Edward Michael Fincke"
+        }
+       },
+       {
+        "id": 5079,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 834,
+         "name": "Oleg Vladimirovich Platonov"
+        }
+       },
+       {
+        "id": 5078,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 293,
+         "name": "Kimiya Yui"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 6041,
@@ -663,184 +1668,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 37,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/37/?format=json",
-      "name": "Japan Aerospace Exploration Agency",
-      "abbrev": "JAXA",
-      "type": {
-       "id": 1,
-       "name": "Government"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 28,
-        "name": "Japan",
-        "alpha_2_code": "JP",
-        "alpha_3_code": "JPN",
-        "nationality_name": "Japanese",
-        "nationality_name_composed": "Nippo"
-       }
-      ],
-      "description": "The Japan Aerospace Exploration Agency (JAXA) is Japan's national aero-space age",
-      "administrator": "Administrator: Hiroshi Yamakawa",
-      "founding_year": 2003,
-      "launchers": "H-II",
-      "spacecraft": "",
-      "parent": null,
-      "total_launch_count": 37,
-      "consecutive_successful_launches": 2,
-      "successful_launches": 33,
-      "failed_launches": 4,
-      "pending_launches": 2,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 0,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 0,
-      "successful_landings_payload": 1,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 1,
-      "info_url": "https://www.jaxa.jp/",
-      "wiki_url": "https://en.wikipedia.org/wiki/Japan_Aerospace_Exploration_Agency",
-      "social_media_links": []
-     },
-     {
-      "response_mode": "normal",
-      "id": 44,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
-      "name": "National Aeronautics and Space Administration",
-      "abbrev": "NASA",
-      "type": {
-       "id": 1,
-       "name": "Government"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "The National Aeronautics and Space Administration is an independent agency of th",
-      "administrator": "Administrator: Jared Isaacman",
-      "founding_year": 1958,
-      "launchers": "Space Shuttle | SLS",
-      "spacecraft": "Orion",
-      "parent": null,
-      "total_launch_count": 142,
-      "consecutive_successful_launches": 12,
-      "successful_launches": 122,
-      "failed_launches": 20,
-      "pending_launches": 5,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 179,
-      "failed_landings_spacecraft": 2,
-      "attempted_landings_spacecraft": 181,
-      "successful_landings_payload": 0,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 0,
-      "info_url": "https://www.nasa.gov",
-      "wiki_url": "https://en.wikipedia.org/wiki/National_Aeronautics_and_Space_Administration",
-      "social_media_links": []
-     },
-     {
-      "response_mode": "normal",
-      "id": 63,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/63/?format=json",
-      "name": "Russian Federal Space Agency (ROSCOSMOS)",
-      "abbrev": "RFSA",
-      "type": {
-       "id": 1,
-       "name": "Government"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 5,
-        "name": "Russia",
-        "alpha_2_code": "RU",
-        "alpha_3_code": "RUS",
-        "nationality_name": "Russian",
-        "nationality_name_composed": "Russo"
-       }
-      ],
-      "description": "The Roscosmos State Corporation for Space Activities, commonly known as Roscosmo",
-      "administrator": "Administrator: Yuri Borisov",
-      "founding_year": 1992,
-      "launchers": "Soyuz",
-      "spacecraft": "Soyuz",
-      "parent": null,
-      "total_launch_count": 347,
-      "consecutive_successful_launches": 71,
-      "successful_launches": 336,
-      "failed_launches": 11,
-      "pending_launches": 3,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 201,
-      "failed_landings_spacecraft": 7,
-      "attempted_landings_spacecraft": 208,
-      "successful_landings_payload": 0,
-      "failed_landings_payload": 1,
-      "attempted_landings_payload": 1,
-      "info_url": "https://en.roscosmos.ru/",
-      "wiki_url": "https://en.wikipedia.org/wiki/Russian_Federal_Space_Agency",
-      "social_media_links": []
-     }
-    ],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
     "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -848,14 +1681,6 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
@@ -879,22 +1704,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -906,126 +1723,12 @@
    "webcast_live": false,
    "program": [
     {
-     "response_mode": "normal",
      "id": 5,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
-     "name": "Commercial Crew Program",
-     "info_url": "https://www.nasa.gov/exploration/commercial/crew/index.html",
-     "wiki_url": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-     "description": "The Commercial Crew Program (CCP) is a human spaceflight program operated by NAS",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 80,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
-       "name": "Boeing",
-       "abbrev": "BA",
-       "type": {
-        "id": 3,
-        "name": "Commercial"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 44,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
-       "name": "National Aeronautics and Space Administration",
-       "abbrev": "NASA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 121,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-       "name": "SpaceX",
-       "abbrev": "SpX",
-       "type": {
-        "id": 3,
-        "name": "Commercial"
-       }
-      }
-     ],
-     "start_date": "2011-04-18T00:00:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "Commercial Crew Program"
     },
     {
-     "response_mode": "normal",
      "id": 17,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/17/?format=json",
-     "name": "International Space Station",
-     "info_url": "https://www.nasa.gov/mission_pages/station/main/index.html",
-     "wiki_url": "https://en.wikipedia.org/wiki/International_Space_Station_programme",
-     "description": "The International Space Station programme is tied together by a complex set of l",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 16,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/16/?format=json",
-       "name": "Canadian Space Agency",
-       "abbrev": "CSA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 27,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/27/?format=json",
-       "name": "European Space Agency",
-       "abbrev": "ESA",
-       "type": {
-        "id": 2,
-        "name": "Multinational"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 37,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/37/?format=json",
-       "name": "Japan Aerospace Exploration Agency",
-       "abbrev": "JAXA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 44,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
-       "name": "National Aeronautics and Space Administration",
-       "abbrev": "NASA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 63,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/63/?format=json",
-       "name": "Russian Federal Space Agency (ROSCOSMOS)",
-       "abbrev": "RFSA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      }
-     ],
-     "start_date": "1998-11-20T06:40:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "International Space Station"
     }
    ],
    "orbital_launch_attempt_count": 7020,
@@ -1041,7 +1744,7 @@
    "id": "0805af04-c2ea-4750-9eb4-f24f89eeb5d6",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/0805af04-c2ea-4750-9eb4-f24f89eeb5d6/?format=json",
    "name": "Falcon 9 Block 5 | Axiom Space Mission 4",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-axiom-space-mission-4",
    "launch_designator": "2025-136",
    "status": {
@@ -1065,7 +1768,7 @@
    "failreason": "",
    "hashtag": null,
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
     "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
     "name": "SpaceX",
@@ -1073,30 +1776,324 @@
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 2952,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 671,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/671/?format=json",
+      "destination": "International Space Station",
+      "mission_end": "2025-07-15T09:30:00Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 595,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/595/?format=json",
+       "name": "Crew Dragon Grace",
+       "serial_number": "C213",
+       "is_placeholder": false,
+       "in_space": true,
+       "time_in_space": "P111DT2H12M43S",
+       "time_docked": "P108DT15H15M41S",
+       "flights_count": 2,
+       "mission_ends_count": 1,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon spacecraft first used for Axiom-4.",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/?format=json",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P443DT5H40M6S"
+      },
+      "duration": "P20DT2H58M8S",
+      "turn_around_time": null,
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 4906,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 513,
+         "name": "Peggy Whitson"
+        }
+       },
+       {
+        "id": 4934,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 804,
+         "name": "Shubhanshu Shukla"
+        }
+       },
+       {
+        "id": 4936,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 805,
+         "name": "S\u0142awosz Uzna\u0144ski"
+        }
+       },
+       {
+        "id": 4939,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 806,
+         "name": "Tibor Kapu"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 4907,
+        "role": {
+         "role": "Commander"
+        },
+        "astronaut": {
+         "id": 513,
+         "name": "Peggy Whitson"
+        }
+       },
+       {
+        "id": 4935,
+        "role": {
+         "role": "Pilot"
+        },
+        "astronaut": {
+         "id": 804,
+         "name": "Shubhanshu Shukla"
+        }
+       },
+       {
+        "id": 4937,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 805,
+         "name": "S\u0142awosz Uzna\u0144ski"
+        }
+       },
+       {
+        "id": 4938,
+        "role": {
+         "role": "Mission Specialist"
+        },
+        "astronaut": {
+         "id": 806,
+         "name": "Tibor Kapu"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 1369,
@@ -1112,406 +2109,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 1022,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1022/?format=json",
-      "name": "Axiom Space",
-      "abbrev": "AXS",
-      "type": {
-       "id": 5,
-       "name": "Private"
-      },
-      "featured": false,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Axiom Space, Inc., also known as Axiom, is an American privately funded aerospac",
-      "administrator": "CEO: Jonathan Cirtain",
-      "founding_year": 2016,
-      "launchers": "",
-      "spacecraft": "",
-      "parent": null,
-      "total_launch_count": 0,
-      "consecutive_successful_launches": 0,
-      "successful_launches": 0,
-      "failed_launches": 0,
-      "pending_launches": 0,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 0,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 0,
-      "successful_landings_payload": 0,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 0,
-      "info_url": "https://www.axiomspace.com/",
-      "wiki_url": "https://en.wikipedia.org/wiki/Axiom_Space",
-      "social_media_links": []
-     },
-     {
-      "response_mode": "normal",
-      "id": 27,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/27/?format=json",
-      "name": "European Space Agency",
-      "abbrev": "ESA",
-      "type": {
-       "id": 2,
-       "name": "Multinational"
-      },
-      "featured": false,
-      "country": [
-       {
-        "id": 1,
-        "name": "France",
-        "alpha_2_code": "FR",
-        "alpha_3_code": "FRA",
-        "nationality_name": "French",
-        "nationality_name_composed": "Franco"
-       },
-       {
-        "id": 3,
-        "name": "Italy",
-        "alpha_2_code": "IT",
-        "alpha_3_code": "ITA",
-        "nationality_name": "Italian",
-        "nationality_name_composed": "Italo"
-       },
-       {
-        "id": 4,
-        "name": "Germany",
-        "alpha_2_code": "DE",
-        "alpha_3_code": "DEU",
-        "nationality_name": "German",
-        "nationality_name_composed": "Germano"
-       },
-       {
-        "id": 7,
-        "name": "Spain",
-        "alpha_2_code": "ES",
-        "alpha_3_code": "ESP",
-        "nationality_name": "Spanish",
-        "nationality_name_composed": "Hispano"
-       },
-       {
-        "id": 8,
-        "name": "Switzerland",
-        "alpha_2_code": "CH",
-        "alpha_3_code": "CHE",
-        "nationality_name": "Swiss",
-        "nationality_name_composed": "Swiss"
-       },
-       {
-        "id": 10,
-        "name": "United Kingdom",
-        "alpha_2_code": "GB",
-        "alpha_3_code": "GBR",
-        "nationality_name": "British",
-        "nationality_name_composed": "Brito"
-       },
-       {
-        "id": 11,
-        "name": "Austria",
-        "alpha_2_code": "AT",
-        "alpha_3_code": "AUT",
-        "nationality_name": "Austrian",
-        "nationality_name_composed": "Austro"
-       },
-       {
-        "id": 15,
-        "name": "Sweden",
-        "alpha_2_code": "SE",
-        "alpha_3_code": "SWE",
-        "nationality_name": "Swedish",
-        "nationality_name_composed": "Swedo"
-       },
-       {
-        "id": 20,
-        "name": "Belgium",
-        "alpha_2_code": "BE",
-        "alpha_3_code": "BEL",
-        "nationality_name": "Belgian",
-        "nationality_name_composed": "Belgo"
-       },
-       {
-        "id": 23,
-        "name": "Portugal",
-        "alpha_2_code": "PT",
-        "alpha_3_code": "PRT",
-        "nationality_name": "Portuguese",
-        "nationality_name_composed": "Luso"
-       },
-       {
-        "id": 27,
-        "name": "Netherlands",
-        "alpha_2_code": "NL",
-        "alpha_3_code": "NLD",
-        "nationality_name": "Dutch",
-        "nationality_name_composed": "Dutch"
-       },
-       {
-        "id": 31,
-        "name": "Hungary",
-        "alpha_2_code": "HU",
-        "alpha_3_code": "HUN",
-        "nationality_name": "Hungarian",
-        "nationality_name_composed": "Hungarian"
-       },
-       {
-        "id": 39,
-        "name": "Poland",
-        "alpha_2_code": "PL",
-        "alpha_3_code": "POL",
-        "nationality_name": "Polish",
-        "nationality_name_composed": "Polono"
-       },
-       {
-        "id": 45,
-        "name": "Denmark",
-        "alpha_2_code": "DK",
-        "alpha_3_code": "DNK",
-        "nationality_name": "Danish",
-        "nationality_name_composed": "Dano"
-       },
-       {
-        "id": 46,
-        "name": "Czechia",
-        "alpha_2_code": "CZ",
-        "alpha_3_code": "CZE",
-        "nationality_name": "Czech",
-        "nationality_name_composed": "Czech"
-       },
-       {
-        "id": 47,
-        "name": "Romania",
-        "alpha_2_code": "RO",
-        "alpha_3_code": "ROU",
-        "nationality_name": "Romanian",
-        "nationality_name_composed": "Romanian"
-       },
-       {
-        "id": 49,
-        "name": "Norway",
-        "alpha_2_code": "NO",
-        "alpha_3_code": "NOR",
-        "nationality_name": "Norwegian",
-        "nationality_name_composed": "Norwegian"
-       },
-       {
-        "id": 77,
-        "name": "Finland",
-        "alpha_2_code": "FI",
-        "alpha_3_code": "FIN",
-        "nationality_name": "Finnish",
-        "nationality_name_composed": "Finno"
-       },
-       {
-        "id": 78,
-        "name": "Greece",
-        "alpha_2_code": "GR",
-        "alpha_3_code": "GRC",
-        "nationality_name": "Greek",
-        "nationality_name_composed": "Greco"
-       },
-       {
-        "id": 80,
-        "name": "Estonia",
-        "alpha_2_code": "EE",
-        "alpha_3_code": "EST",
-        "nationality_name": "Estonian",
-        "nationality_name_composed": "Estonian"
-       },
-       {
-        "id": 81,
-        "name": "Ireland",
-        "alpha_2_code": "IE",
-        "alpha_3_code": "IRL",
-        "nationality_name": "Irish",
-        "nationality_name_composed": "Irish"
-       },
-       {
-        "id": 85,
-        "name": "Luxembourg",
-        "alpha_2_code": "LU",
-        "alpha_3_code": "LUX",
-        "nationality_name": "Luxembourger",
-        "nationality_name_composed": "Luxembourgish"
-       },
-       {
-        "id": 86,
-        "name": "Slovenia",
-        "alpha_2_code": "SI",
-        "alpha_3_code": "SVN",
-        "nationality_name": "Slovenian",
-        "nationality_name_composed": "Slovenian"
-       }
-      ],
-      "description": "The European Space Agency is an intergovernmental organisation of 22 member stat",
-      "administrator": "Director General: Josef Aschbacher",
-      "founding_year": 1975,
-      "launchers": "Ariane | Vega",
-      "spacecraft": "Space Rider",
-      "parent": null,
-      "total_launch_count": 7,
-      "consecutive_successful_launches": 5,
-      "successful_launches": 6,
-      "failed_launches": 1,
-      "pending_launches": 1,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 0,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 0,
-      "successful_landings_payload": 0,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 0,
-      "info_url": "https://www.esa.int/",
-      "wiki_url": "https://en.wikipedia.org/wiki/European_Space_Agency",
-      "social_media_links": [
-       {
-        "id": 242,
-        "social_media": {
-         "id": 3,
-         "name": "Homepage",
-         "url": null
-        },
-        "url": "https://www.esa.int/"
-       },
-       {
-        "id": 243,
-        "social_media": {
-         "id": 4,
-         "name": "LinkedIn",
-         "url": "https://www.linkedin.com/"
-        },
-        "url": "https://www.linkedin.com/company/european-space-agency/"
-       },
-       {
-        "id": 244,
-        "social_media": {
-         "id": 2,
-         "name": "Instagram",
-         "url": "https://instagram.com"
-        },
-        "url": "https://www.instagram.com/europeanspaceagency/"
-       },
-       {
-        "id": 245,
-        "social_media": {
-         "id": 1,
-         "name": "X",
-         "url": "https://x.com"
-        },
-        "url": "https://x.com/esa"
-       },
-       {
-        "id": 246,
-        "social_media": {
-         "id": 5,
-         "name": "Bluesky",
-         "url": "https://bsky.app/"
-        },
-        "url": "https://bsky.app/profile/esa.int"
-       }
-      ]
-     },
-     {
-      "response_mode": "normal",
-      "id": 31,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/31/?format=json",
-      "name": "Indian Space Research Organization",
-      "abbrev": "ISRO",
-      "type": {
-       "id": 1,
-       "name": "Government"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 9,
-        "name": "India",
-        "alpha_2_code": "IN",
-        "alpha_3_code": "IND",
-        "nationality_name": "Indian",
-        "nationality_name_composed": "Indo"
-       }
-      ],
-      "description": "The Indian Space Research Organisation (ISRO) is the space agency of the Governm",
-      "administrator": "Chairman: V. Narayanan",
-      "founding_year": 1969,
-      "launchers": "PSLV | GSLV",
-      "spacecraft": "Gaganyaan",
-      "parent": null,
-      "total_launch_count": 101,
-      "consecutive_successful_launches": 2,
-      "successful_launches": 86,
-      "failed_launches": 15,
-      "pending_launches": 20,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 0,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 0,
-      "successful_landings_payload": 1,
-      "failed_landings_payload": 1,
-      "attempted_landings_payload": 2,
-      "info_url": "https://www.isro.gov.in/",
-      "wiki_url": "https://en.wikipedia.org/wiki/Indian_Space_Research_Organization",
-      "social_media_links": []
-     }
-    ],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
     "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -1519,14 +2122,6 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
@@ -1550,22 +2145,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -1577,32 +2164,8 @@
    "webcast_live": false,
    "program": [
     {
-     "response_mode": "normal",
      "id": 32,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/32/?format=json",
-     "name": "Axiom Private Spaceflight",
-     "info_url": "https://www.axiomspace.com/missions/",
-     "wiki_url": "https://en.wikipedia.org/wiki/Axiom_Space#Missions",
-     "description": "Axiom Space provides human spaceflight missions to the International Space Stati",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 1022,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/1022/?format=json",
-       "name": "Axiom Space",
-       "abbrev": "AXS",
-       "type": {
-        "id": 5,
-        "name": "Private"
-       }
-      }
-     ],
-     "start_date": "2022-04-08T00:00:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "Axiom Private Spaceflight"
     }
    ],
    "orbital_launch_attempt_count": 6989,
@@ -1618,7 +2181,7 @@
    "id": "e71d3b58-dede-43f3-ac73-cc2de9a307ad",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/e71d3b58-dede-43f3-ac73-cc2de9a307ad/?format=json",
    "name": "Falcon 9 Block 5 | SpX-DM2 (Demonstration Mission 2)",
-   "response_mode": "normal",
+   "response_mode": "detailed",
    "slug": "falcon-9-block-5-spx-dm2-demonstration-mission-2",
    "launch_designator": "2020-033",
    "status": {
@@ -1637,7 +2200,7 @@
    "failreason": "",
    "hashtag": "#LaunchAmerica",
    "launch_service_provider": {
-    "response_mode": "list",
+    "response_mode": "normal",
     "id": 121,
     "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
     "name": "SpaceX",
@@ -1645,30 +2208,284 @@
     "type": {
      "id": 3,
      "name": "Commercial"
-    }
+    },
+    "featured": true,
+    "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+    "administrator": "CEO: Elon Musk",
+    "founding_year": 2002,
+    "launchers": "Falcon | Starship",
+    "spacecraft": "Dragon",
+    "parent": null,
+    "total_launch_count": 760,
+    "consecutive_successful_launches": 245,
+    "successful_launches": 745,
+    "failed_launches": 15,
+    "pending_launches": 137,
+    "consecutive_successful_landings": 14,
+    "successful_landings": 704,
+    "failed_landings": 30,
+    "attempted_landings": 733,
+    "successful_landings_spacecraft": 68,
+    "failed_landings_spacecraft": 3,
+    "attempted_landings_spacecraft": 71,
+    "successful_landings_payload": 1,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 1,
+    "info_url": "https://www.spacex.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/SpaceX",
+    "social_media_links": [
+     {
+      "id": 427,
+      "social_media": {
+       "id": 3,
+       "name": "Homepage",
+       "url": null
+      },
+      "url": "https://www.spacex.com/"
+     },
+     {
+      "id": 428,
+      "social_media": {
+       "id": 1,
+       "name": "X",
+       "url": "https://x.com"
+      },
+      "url": "https://x.com/spacex/"
+     },
+     {
+      "id": 429,
+      "social_media": {
+       "id": 6,
+       "name": "Youtube",
+       "url": "https://www.youtube.com/"
+      },
+      "url": "https://www.youtube.com/@spacex"
+     },
+     {
+      "id": 430,
+      "social_media": {
+       "id": 4,
+       "name": "LinkedIn",
+       "url": "https://www.linkedin.com/"
+      },
+      "url": "https://www.linkedin.com/company/spacex/"
+     }
+    ]
    },
    "rocket": {
     "id": 96,
     "configuration": {
-     "response_mode": "list",
+     "response_mode": "detailed",
      "id": 164,
      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
      "name": "Falcon 9",
-     "families": [
+     "full_name": "Falcon 9 Block 5",
+     "variant": "Block 5",
+     "active": true,
+     "is_placeholder": false,
+     "program": [
       {
-       "response_mode": "list",
-       "id": 1,
-       "name": "Falcon"
+       "id": 5,
+       "name": "Commercial Crew Program"
       },
       {
-       "response_mode": "list",
-       "id": 176,
-       "name": "Falcon 9"
+       "id": 11,
+       "name": "Commercial Resupply Services"
       }
      ],
-     "full_name": "Falcon 9 Block 5",
-     "variant": "Block 5"
-    }
+     "reusable": true,
+     "info_url": "https://www.spacex.com/vehicles/falcon-9/",
+     "wiki_url": "https://en.wikipedia.org/wiki/Falcon_9",
+     "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the relia",
+     "alias": "",
+     "min_stage": 2,
+     "max_stage": 2,
+     "length": 70.0,
+     "diameter": 3.65,
+     "maiden_flight": "2018-05-11",
+     "launch_cost": 52000000,
+     "launch_mass": 549.0,
+     "leo_capacity": 22800.0,
+     "gto_capacity": 8300.0,
+     "geo_capacity": null,
+     "sso_capacity": null,
+     "to_thrust": 7607.0,
+     "apogee": 200.0,
+     "total_launch_count": 659,
+     "consecutive_successful_launches": 361,
+     "successful_launches": 658,
+     "failed_launches": 1,
+     "pending_launches": 121,
+     "attempted_landings": 649,
+     "successful_landings": 644,
+     "failed_landings": 5,
+     "consecutive_successful_landings": 344,
+     "fastest_turnaround": "PT38M31S"
+    },
+    "spacecraft_stage": [
+     {
+      "id": 415,
+      "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_flights/415/?format=json",
+      "destination": "International Space Station",
+      "mission_end": "2020-08-02T18:48:00Z",
+      "spacecraft": {
+       "response_mode": "normal",
+       "id": 289,
+       "url": "https://ll.thespacedevs.com/2.3.0/spacecraft/289/?format=json",
+       "name": "Crew Dragon Endeavour",
+       "serial_number": "C206",
+       "is_placeholder": false,
+       "in_space": false,
+       "time_in_space": "P868DT14H14M29S",
+       "time_docked": "P858DT15H30M4S",
+       "flights_count": 6,
+       "mission_ends_count": 6,
+       "status": {
+        "id": 1,
+        "name": "Active"
+       },
+       "description": "Crew Dragon 6 is the Crew Dragon spacecraft launched on the SpaceX DM-2 demonstr",
+       "spacecraft_config": {
+        "response_mode": "detailed",
+        "id": 6,
+        "url": "https://ll.thespacedevs.com/2.3.0/spacecraft_configurations/6/?format=json",
+        "name": "Crew Dragon 2",
+        "type": {
+         "id": 2,
+         "name": "Capsule"
+        },
+        "agency": {
+         "response_mode": "normal",
+         "id": 121,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "name": "SpaceX",
+         "abbrev": "SpX",
+         "type": {
+          "id": 3,
+          "name": "Commercial"
+         },
+         "featured": true,
+         "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
+         "administrator": "CEO: Elon Musk",
+         "founding_year": 2002,
+         "launchers": "Falcon | Starship",
+         "spacecraft": "Dragon",
+         "parent": null
+        },
+        "family": [
+         {
+          "response_mode": "normal",
+          "id": 6,
+          "name": "Dragon",
+          "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+          "parent": null,
+          "maiden_flight": "2010-12-08",
+          "spacecraft_flown": 23,
+          "total_launch_count": 60,
+          "successful_launches": 58,
+          "failed_launches": 2,
+          "attempted_landings": 58,
+          "successful_landings": 58,
+          "failed_landings": 0
+         },
+         {
+          "response_mode": "normal",
+          "id": 7,
+          "name": "Dragon 2",
+          "description": "Dragon 2 is a family of spacecraft developed and produced by American private sp",
+          "parent": {
+           "response_mode": "normal",
+           "id": 6,
+           "name": "Dragon",
+           "description": "Dragon is a family of spacecraft developed and produced by American private spac",
+           "parent": null,
+           "maiden_flight": "2010-12-08"
+          },
+          "maiden_flight": "2019-03-02",
+          "spacecraft_flown": 10,
+          "total_launch_count": 38,
+          "successful_launches": 38,
+          "failed_launches": 0,
+          "attempted_landings": 37,
+          "successful_landings": 37,
+          "failed_landings": 0
+         }
+        ],
+        "in_use": true,
+        "capability": "Crew Flights to ISS or Low Earth Orbit",
+        "history": "Crew Dragon 2 is a spacecraft developed by SpaceX, an American private space transportation company based in Hawthorne, California. Dragon is launched into space by the SpaceX Falcon 9 two-stage-to-orbit launch vehicle. It is one of two American Spacecraft being develeoped capable of lifting American Astronauts to the International Space Station.\r\n\r\nThe first crewed flight, launched on 30 May 2020 on a Falcon 9 rocket, and carried NASA astronauts Douglas Hurley and Robert Behnken to the International Space Station in the first crewed orbital spaceflight launched from the US since the final Space Shuttle mission in 2011, and the first ever operated by a commercial provider.",
+        "details": "Crew Dragon 2 is capable of lifting four astronauts, or a combination of crew and cargo to and from low Earth orbit. Its heat shield is designed to withstand Earth re-entry velocities from Lunar and Martian spaceflights.",
+        "maiden_flight": "2019-03-02",
+        "height": 7.2,
+        "diameter": 3.7,
+        "human_rated": true,
+        "crew_capacity": 4,
+        "payload_capacity": 6000,
+        "payload_return_capacity": null,
+        "flight_life": "Able to fly for up to one week of free flight or two years docked.",
+        "wiki_link": "https://en.wikipedia.org/wiki/Dragon_2",
+        "info_link": "https://www.spacex.com/crew-dragon",
+        "spacecraft_flown": 7,
+        "total_launch_count": 23,
+        "successful_launches": 23,
+        "failed_launches": 0,
+        "attempted_landings": 22,
+        "successful_landings": 22,
+        "failed_landings": 0,
+        "fastest_turnaround": "P136DT17H5M56S"
+       },
+       "fastest_turnaround": "P150DT11H44M11S"
+      },
+      "duration": "P63DT23H25M15S",
+      "turn_around_time": null,
+      "response_mode": "detailed",
+      "launch_crew": [
+       {
+        "id": 3118,
+        "role": {
+         "role": "Spacecraft Commander"
+        },
+        "astronaut": {
+         "id": 15,
+         "name": "Douglas G. Hurley"
+        }
+       },
+       {
+        "id": 3119,
+        "role": {
+         "role": "Joint Operations Commander"
+        },
+        "astronaut": {
+         "id": 545,
+         "name": "Robert L. Behnken"
+        }
+       }
+      ],
+      "onboard_crew": [],
+      "landing_crew": [
+       {
+        "id": 3120,
+        "role": {
+         "role": "Spacecraft Commander"
+        },
+        "astronaut": {
+         "id": 15,
+         "name": "Douglas G. Hurley"
+        }
+       },
+       {
+        "id": 3121,
+        "role": {
+         "role": "Joint Operations Commander"
+        },
+        "astronaut": {
+         "id": 545,
+         "name": "Robert L. Behnken"
+        }
+       }
+      ]
+     }
+    ]
    },
    "mission": {
     "id": 1051,
@@ -1684,45 +2501,12 @@
       "id": 1,
       "name": "Earth"
      }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
+    }
    },
    "pad": {
     "id": 87,
     "url": "https://ll.thespacedevs.com/2.3.0/pads/87/?format=json",
     "active": true,
-    "agencies": [
-     {
-      "response_mode": "normal",
-      "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-      "name": "SpaceX",
-      "abbrev": "SpX",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 2,
-        "name": "United States of America",
-        "alpha_2_code": "US",
-        "alpha_3_code": "USA",
-        "nationality_name": "American",
-        "nationality_name_composed": "Americano"
-       }
-      ],
-      "description": "Space Exploration Technologies Corp., known as SpaceX, is an American aerospace ",
-      "administrator": "CEO: Elon Musk",
-      "founding_year": 2002,
-      "launchers": "Falcon | Starship",
-      "spacecraft": "Dragon",
-      "parent": null
-     }
-    ],
     "name": "Launch Complex 39A",
     "description": "",
     "info_url": null,
@@ -1730,14 +2514,6 @@
     "map_url": "https://www.google.com/maps?q=28.60822681,-80.60428186",
     "latitude": 28.60822681,
     "longitude": -80.60428186,
-    "country": {
-     "id": 2,
-     "name": "United States of America",
-     "alpha_2_code": "US",
-     "alpha_3_code": "USA",
-     "nationality_name": "American",
-     "nationality_name_composed": "Americano"
-    },
     "total_launch_count": 224,
     "orbital_launch_attempt_count": 223,
     "fastest_turnaround": "P5DT6H20M30S",
@@ -1761,22 +2537,14 @@
       "atmosphere": true,
       "description": "Earth is the third planet from the Sun and the only astronomical object known to",
       "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7700,
-      "successful_launches": 7142,
+      "total_attempted_launches": 7711,
+      "successful_launches": 7153,
       "failed_launches": 558,
-      "total_attempted_landings": 1404,
-      "successful_landings": 1354,
+      "total_attempted_landings": 1407,
+      "successful_landings": 1357,
       "failed_landings": 50
      },
      "active": true,
-     "country": {
-      "id": 2,
-      "name": "United States of America",
-      "alpha_2_code": "US",
-      "alpha_3_code": "USA",
-      "nationality_name": "American",
-      "nationality_name_composed": "Americano"
-     },
      "description": "The John F. Kennedy Space Center, located on Merritt Island, Florida, is one of ",
      "longitude": -80.650833,
      "latitude": 28.524167,
@@ -1788,126 +2556,12 @@
    "webcast_live": false,
    "program": [
     {
-     "response_mode": "normal",
      "id": 5,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
-     "name": "Commercial Crew Program",
-     "info_url": "https://www.nasa.gov/exploration/commercial/crew/index.html",
-     "wiki_url": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-     "description": "The Commercial Crew Program (CCP) is a human spaceflight program operated by NAS",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 80,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
-       "name": "Boeing",
-       "abbrev": "BA",
-       "type": {
-        "id": 3,
-        "name": "Commercial"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 44,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
-       "name": "National Aeronautics and Space Administration",
-       "abbrev": "NASA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 121,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
-       "name": "SpaceX",
-       "abbrev": "SpX",
-       "type": {
-        "id": 3,
-        "name": "Commercial"
-       }
-      }
-     ],
-     "start_date": "2011-04-18T00:00:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "Commercial Crew Program"
     },
     {
-     "response_mode": "normal",
      "id": 17,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/17/?format=json",
-     "name": "International Space Station",
-     "info_url": "https://www.nasa.gov/mission_pages/station/main/index.html",
-     "wiki_url": "https://en.wikipedia.org/wiki/International_Space_Station_programme",
-     "description": "The International Space Station programme is tied together by a complex set of l",
-     "agencies": [
-      {
-       "response_mode": "list",
-       "id": 16,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/16/?format=json",
-       "name": "Canadian Space Agency",
-       "abbrev": "CSA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 27,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/27/?format=json",
-       "name": "European Space Agency",
-       "abbrev": "ESA",
-       "type": {
-        "id": 2,
-        "name": "Multinational"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 37,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/37/?format=json",
-       "name": "Japan Aerospace Exploration Agency",
-       "abbrev": "JAXA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 44,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
-       "name": "National Aeronautics and Space Administration",
-       "abbrev": "NASA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      },
-      {
-       "response_mode": "list",
-       "id": 63,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/63/?format=json",
-       "name": "Russian Federal Space Agency (ROSCOSMOS)",
-       "abbrev": "RFSA",
-       "type": {
-        "id": 1,
-        "name": "Government"
-       }
-      }
-     ],
-     "start_date": "1998-11-20T06:40:00Z",
-     "end_date": null,
-     "type": {
-      "id": 2,
-      "name": "Human Spaceflight"
-     }
+     "name": "International Space Station"
     }
    ],
    "orbital_launch_attempt_count": 5959,

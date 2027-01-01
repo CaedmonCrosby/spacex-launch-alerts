@@ -1,11 +1,18 @@
 import type { Category } from '../../shared/preferences';
 
+export interface SpacecraftFlight {
+  readonly crewListed: boolean;
+  readonly humanRated: boolean | null;
+}
+
 export interface ClassifierInput {
   readonly name: string;
   readonly missionName: string | null;
   readonly missionType: string | null;
   readonly rocketName: string;
   readonly programNames: readonly string[];
+  /** `null` when Launch Library sent no spacecraft data for the launch. */
+  readonly spacecraft: readonly SpacecraftFlight[] | null;
 }
 
 const CREWED_MISSION_TYPES = new Set(['Human Exploration', 'Tourism']);
@@ -28,10 +35,7 @@ export function classifyLaunch(launch: ClassifierInput): ReadonlySet<Category> {
   if (programs.has('Starlink') || /\bStarlink\b/i.test(names)) {
     categories.add('starlink');
   }
-  if (
-    (launch.missionType !== null && CREWED_MISSION_TYPES.has(launch.missionType)) ||
-    [...programs].some((program) => CREWED_PROGRAMS.has(program))
-  ) {
+  if (isCrewed(launch, programs)) {
     categories.add('crewed');
   }
   if (programs.has('Artemis') || /\b(Artemis|HLS)\b/i.test(names)) {
@@ -48,4 +52,20 @@ export function classifyLaunch(launch: ClassifierInput): ReadonlySet<Category> {
     categories.add('major');
   }
   return categories;
+}
+
+/**
+ * People can only fly on a spacecraft, so a launch with none is uncrewed. A
+ * human-rated spacecraft counts as crewed before its crew is listed, and so
+ * does one whose rating is unknown. Without spacecraft data, the mission type
+ * and program decide.
+ */
+function isCrewed(launch: ClassifierInput, programs: ReadonlySet<string>): boolean {
+  if (launch.spacecraft === null) {
+    return (
+      (launch.missionType !== null && CREWED_MISSION_TYPES.has(launch.missionType)) ||
+      [...programs].some((program) => CREWED_PROGRAMS.has(program))
+    );
+  }
+  return launch.spacecraft.some((flight) => flight.crewListed || flight.humanRated !== false);
 }
