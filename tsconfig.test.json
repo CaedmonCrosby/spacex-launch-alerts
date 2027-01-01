@@ -4,6 +4,6 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["test", "shared", "functions", "daily-worker/src", "vitest.config.ts", "vitest.db.config.ts"],
+  "include": ["test", "shared", "functions", "daily-worker/src", "site", "vitest.config.ts", "vitest.db.config.ts"],
   "exclude": ["functions/*.ts", "daily-worker/src/index.ts"]
 }
