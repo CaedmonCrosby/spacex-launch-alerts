@@ -10,8 +10,6 @@ export default defineConfig(
       '.wrangler/**',
       'dist/**',
       'coverage/**',
-      'functions/**/*.js',
-      'daily-worker/**/*.js',
     ],
   },
   js.configs.recommended,
