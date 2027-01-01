@@ -1,25 +1,11 @@
-# Root wrangler.toml for Cloudflare Pages + Functions
-# This is used when deploying the static site + Pages Functions via Wrangler (recommended for GitHub + CI)
+# Cloudflare Pages: the static site in public/ and the Pages Functions in functions/.
 #
-# Usage:
-#   wrangler pages deploy ./public --project-name=spacex-launch-alerts
+# Deploy: npm run deploy:pages
 #
-# Or connect your GitHub repo in the Cloudflare dashboard (Pages > Connect to Git)
-# and set the build command to: (none needed — it's static)
-# Output directory: public
+# Set these in the Pages project (Settings > Variables and Secrets):
+#   SUPABASE_URL               https://<project-ref>.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY  secret; the service_role or sb_secret_ key
 
 name = "spacex-launch-alerts"
 pages_build_output_dir = "public"
-
-[env.production]
-compatibility_date = "2025-06-01"
-
-# Environment variables are set in the Cloudflare dashboard under Pages > Settings > Environment variables
-# Required:
-#   SUPABASE_URL
-#   SUPABASE_SERVICE_ROLE_KEY
-#   (RESEND_API_KEY and FROM_EMAIL are only needed by the separate daily-worker)
-
-[[pages.functions]]
-# Functions are automatically picked up from the /functions directory
-# No additional configuration required here for basic use.
+compatibility_date = "2026-12-01"
